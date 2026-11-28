@@ -259,5 +259,20 @@
    "back",
    "sidelunge"
   ]
+ },
+ {
+  "date": "2026-11-28T19:10:42.789482+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "الصدر والأكتاف والترايسبس بالضغط: العادي، المائل، البايك",
+  "plan_id": "ar-l03",
+  "poses": [
+   "decline",
+   "front",
+   "pike",
+   "pushup",
+   "pushup3q"
+  ]
  }
 ]
