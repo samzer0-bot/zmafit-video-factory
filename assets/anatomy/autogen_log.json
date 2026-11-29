@@ -113,5 +113,17 @@
   "fails": 0,
   "last": "2026-11-27T13:13:54.889454+00:00",
   "status": "added"
+ },
+ "curtsy_lunge": {
+  "name": "Curtsy Lunge",
+  "fails": 0,
+  "last": "2026-11-29T12:43:56.062473+00:00",
+  "status": "added"
+ },
+ "standing_quad_stretc": {
+  "name": "Standing Quad Stretch",
+  "fails": 0,
+  "last": "2026-11-29T13:05:06.253560+00:00",
+  "status": "added"
  }
 }

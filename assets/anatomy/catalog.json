@@ -76,5 +76,15 @@
   "desc": "Skater Hop: lateral bounding stance, one leg bent deeply with foot on the floor, opposite leg swept behind and off the floor, arms swinging across the body for balance, facing forward (front view)",
   "added": "2026-11-27",
   "auto": true
+ },
+ "curtsy_lunge": {
+  "desc": "Curtsy Lunge: Curtsy lunge at bottom position: front leg bent at 90 degrees with foot planted flat pointing forward, rear leg stepped diagonally behind with back knee hovering just above floor, torso upright, hands clasped at chest level (front view)",
+  "added": "2026-11-29",
+  "auto": true
+ },
+ "standing_quad_stretc": {
+  "desc": "Standing Quad Stretch: Standing tall on one straight leg facing forward, opposite knee bent fully backward with heel held close to the glute by the same-side hand, torso upright and facing front (front view)",
+  "added": "2026-11-29",
+  "auto": true
  }
 }
