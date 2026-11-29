@@ -300,5 +300,20 @@
    "high_knee_hold",
    "jacks"
   ]
+ },
+ {
+  "date": "2026-11-29T22:53:09.463465+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "Calves at home: calf raises, jumping jacks, step-ups",
+  "plan_id": "en-l04",
+  "poses": [
+   "back",
+   "calfraise",
+   "jacks",
+   "skater_hop",
+   "stepup"
+  ]
  }
 ]
