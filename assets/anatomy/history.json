@@ -287,5 +287,18 @@
    "pike",
    "side"
   ]
+ },
+ {
+  "date": "2026-11-29T02:32:33.177203+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "myth",
+  "topic": "Cardio moves don't build muscle? (jacks, climbers, high knees)",
+  "plan_id": "en-s07",
+  "poses": [
+   "climber",
+   "high_knee_hold",
+   "jacks"
+  ]
  }
 ]
