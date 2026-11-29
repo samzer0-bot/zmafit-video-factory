@@ -274,5 +274,18 @@
    "pushup",
    "pushup3q"
   ]
+ },
+ {
+  "date": "2026-11-29T01:52:08.959215+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "rank",
+  "topic": "ترتيب العضلات في تمرين البايك للأكتاف",
+  "plan_id": "ar-s07",
+  "poses": [
+   "front",
+   "pike",
+   "side"
+  ]
  }
 ]
