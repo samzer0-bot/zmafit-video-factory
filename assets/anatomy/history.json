@@ -341,5 +341,17 @@
    "highplank",
    "vup"
   ]
+ },
+ {
+  "date": "2026-11-30T02:57:12.737128+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "mistake",
+  "topic": "Lunge mistakes that waste your leg day",
+  "plan_id": "en-s08",
+  "poses": [
+   "lunge",
+   "side"
+  ]
  }
 ]
