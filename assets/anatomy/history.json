@@ -327,5 +327,19 @@
    "crunch",
    "vup"
   ]
+ },
+ {
+  "date": "2026-11-30T01:35:27.908110+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "Full home ab workout: crunch, V-up, plank, mountain climber — what each one works",
+  "plan_id": "en-l05",
+  "poses": [
+   "climber",
+   "crunch",
+   "highplank",
+   "vup"
+  ]
  }
 ]
