@@ -315,5 +315,17 @@
    "skater_hop",
    "stepup"
   ]
+ },
+ {
+  "date": "2026-11-30T00:37:46.992555+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "compare",
+  "topic": "الكرنش مقابل V-up: أيهما يشغل البطن أكثر",
+  "plan_id": "ar-s08",
+  "poses": [
+   "crunch",
+   "vup"
+  ]
  }
 ]
