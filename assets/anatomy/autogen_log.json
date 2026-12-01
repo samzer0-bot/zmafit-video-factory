@@ -98,8 +98,8 @@
  },
  "good_morning_stretch": {
   "name": "Standing Morning Stretch",
-  "fails": 2,
-  "last": "2026-11-27T13:21:22.634610+00:00",
+  "fails": 3,
+  "last": "2026-12-01T22:06:28.851913+00:00",
   "status": "rejected"
  },
  "standing_side_crunch": {
@@ -125,5 +125,11 @@
   "fails": 0,
   "last": "2026-11-29T13:05:06.253560+00:00",
   "status": "added"
+ },
+ "calf_stretch": {
+  "name": "Standing Calf Stretch",
+  "fails": 1,
+  "last": "2026-12-01T22:10:39.564182+00:00",
+  "status": "rejected"
  }
 }
