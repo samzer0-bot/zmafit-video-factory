@@ -353,5 +353,17 @@
    "lunge",
    "side"
   ]
+ },
+ {
+  "date": "2026-12-01T08:50:40.337846+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "mistake",
+  "topic": "أخطاء تمرين الجلوس على الحائط",
+  "plan_id": "ar-s09",
+  "poses": [
+   "squat",
+   "wallsit"
+  ]
  }
 ]
