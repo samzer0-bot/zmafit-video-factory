@@ -365,5 +365,17 @@
    "squat",
    "wallsit"
   ]
+ },
+ {
+  "date": "2026-12-01T10:08:53.858459+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "compare",
+  "topic": "Forward lunge vs side lunge",
+  "plan_id": "en-s09",
+  "poses": [
+   "lunge",
+   "sidelunge"
+  ]
  }
 ]
