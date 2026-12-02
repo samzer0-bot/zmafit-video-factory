@@ -391,5 +391,18 @@
    "squat",
    "sumo"
   ]
+ },
+ {
+  "date": "2026-12-02T15:19:02.767689+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "rank",
+  "topic": "ترتيب العضلات في تمرين الصعود على الدرج/الصندوق",
+  "plan_id": "ar-s10",
+  "poses": [
+   "back",
+   "front",
+   "stepup"
+  ]
  }
 ]
