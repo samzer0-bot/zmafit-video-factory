@@ -404,5 +404,17 @@
    "front",
    "stepup"
   ]
+ },
+ {
+  "date": "2026-12-02T16:59:41.424173+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "rank",
+  "topic": "Crunch: which abs it really hits",
+  "plan_id": "en-s10",
+  "poses": [
+   "crunch",
+   "front"
+  ]
  }
 ]
