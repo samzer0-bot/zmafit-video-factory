@@ -377,5 +377,19 @@
    "lunge",
    "sidelunge"
   ]
+ },
+ {
+  "date": "2026-12-02T09:06:20.670338+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "الأرداف والفخذ الخلفي في البيت: ركلة الأرداف، السكوات، السومو",
+  "plan_id": "ar-l04",
+  "poses": [
+   "back",
+   "kickback",
+   "squat",
+   "sumo"
+  ]
  }
 ]
