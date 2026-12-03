@@ -62,5 +62,95 @@
    "traps",
    "biceps"
   ]
+ },
+ {
+  "id": "barbell_row",
+  "photo": "barbell_row.jpg",
+  "name": "Bent-over Barbell Row",
+  "aspect": "landscape",
+  "view": "side",
+  "pose": "standing bent forward at the hips about 45 degrees with a flat back, knees slightly bent, holding a loaded barbell with straight arms below his knees",
+  "muscles": [
+   "lats",
+   "traps",
+   "lower_back"
+  ]
+ },
+ {
+  "id": "db_row",
+  "photo": "db_row.jpg",
+  "name": "One-Arm Dumbbell Row",
+  "aspect": "landscape",
+  "view": "side",
+  "pose": "one knee and one hand on a flat bench, back flat and parallel to the floor, the other hand pulling a dumbbell up to his hip",
+  "muscles": [
+   "lats",
+   "traps",
+   "biceps"
+  ]
+ },
+ {
+  "id": "deadlift",
+  "photo": "deadlift.jpg",
+  "name": "Barbell Deadlift (start)",
+  "aspect": "portrait",
+  "view": "side",
+  "pose": "start of a deadlift: hips back, knees bent, flat back, hands gripping a loaded barbell on the floor in front of his shins",
+  "muscles": [
+   "lower_back",
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "deadlift_top",
+  "photo": "deadlift_top.jpg",
+  "name": "Barbell Deadlift (lockout)",
+  "aspect": "portrait",
+  "view": "front",
+  "pose": "standing tall at the top of a deadlift, holding a loaded barbell at his thighs with straight arms",
+  "muscles": [
+   "glutes",
+   "lower_back",
+   "traps"
+  ]
+ },
+ {
+  "id": "lat_pulldown",
+  "photo": "lat_pulldown.jpg",
+  "name": "Lat Pulldown",
+  "aspect": "portrait",
+  "view": "back",
+  "pose": "seen from behind, sitting on a machine seat, pulling a wide cable bar down toward his upper chest, elbows bent and pointing down",
+  "muscles": [
+   "lats",
+   "traps",
+   "biceps"
+  ]
+ },
+ {
+  "id": "pullup_start",
+  "photo": "pullup_start.jpg",
+  "name": "Pull-up (dead hang)",
+  "aspect": "portrait",
+  "view": "back",
+  "pose": "seen from behind, hanging from a pull-up bar with straight arms and a wide grip, feet off the floor, knees bent",
+  "muscles": [
+   "lats",
+   "forearms"
+  ]
+ },
+ {
+  "id": "pushup_down",
+  "photo": "pushup_down.jpg",
+  "name": "Push-up (bottom position)",
+  "aspect": "landscape",
+  "view": "side",
+  "pose": "bottom of a push-up: body straight in a plank line, chest close to the floor, elbows bent",
+  "muscles": [
+   "chest",
+   "triceps",
+   "delts"
+  ]
  }
 ]
