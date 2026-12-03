@@ -64,19 +64,6 @@
   ]
  },
  {
-  "id": "barbell_row",
-  "photo": "barbell_row.jpg",
-  "name": "Bent-over Barbell Row",
-  "aspect": "landscape",
-  "view": "side",
-  "pose": "standing bent forward at the hips about 45 degrees with a flat back, knees slightly bent, holding a loaded barbell with straight arms below his knees",
-  "muscles": [
-   "lats",
-   "traps",
-   "lower_back"
-  ]
- },
- {
   "id": "db_row",
   "photo": "db_row.jpg",
   "name": "One-Arm Dumbbell Row",
@@ -90,57 +77,6 @@
   ]
  },
  {
-  "id": "deadlift",
-  "photo": "deadlift.jpg",
-  "name": "Barbell Deadlift (start)",
-  "aspect": "portrait",
-  "view": "side",
-  "pose": "start of a deadlift: hips back, knees bent, flat back, hands gripping a loaded barbell on the floor in front of his shins",
-  "muscles": [
-   "lower_back",
-   "glutes",
-   "hamstrings"
-  ]
- },
- {
-  "id": "deadlift_top",
-  "photo": "deadlift_top.jpg",
-  "name": "Barbell Deadlift (lockout)",
-  "aspect": "portrait",
-  "view": "front",
-  "pose": "standing tall at the top of a deadlift, holding a loaded barbell at his thighs with straight arms",
-  "muscles": [
-   "glutes",
-   "lower_back",
-   "traps"
-  ]
- },
- {
-  "id": "lat_pulldown",
-  "photo": "lat_pulldown.jpg",
-  "name": "Lat Pulldown",
-  "aspect": "portrait",
-  "view": "back",
-  "pose": "seen from behind, sitting on a machine seat, pulling a wide cable bar down toward his upper chest, elbows bent and pointing down",
-  "muscles": [
-   "lats",
-   "traps",
-   "biceps"
-  ]
- },
- {
-  "id": "pullup_start",
-  "photo": "pullup_start.jpg",
-  "name": "Pull-up (dead hang)",
-  "aspect": "portrait",
-  "view": "back",
-  "pose": "seen from behind, hanging from a pull-up bar with straight arms and a wide grip, feet off the floor, knees bent",
-  "muscles": [
-   "lats",
-   "forearms"
-  ]
- },
- {
   "id": "pushup_down",
   "photo": "pushup_down.jpg",
   "name": "Push-up (bottom position)",
@@ -151,6 +87,119 @@
    "chest",
    "triceps",
    "delts"
+  ]
+ },
+ {
+  "id": "barbell_row",
+  "photo": "barbell_row2.jpg",
+  "name": "Bent-over Barbell Row",
+  "aspect": "portrait",
+  "view": "side",
+  "pose": "shirtless, standing bent forward at the hips about 45 degrees with a flat back, knees slightly bent, pulling a loaded barbell toward his lower belly",
+  "muscles": [
+   "lats",
+   "traps",
+   "lower_back"
+  ]
+ },
+ {
+  "id": "deadlift",
+  "photo": "deadlift2.jpg",
+  "name": "Barbell Deadlift",
+  "aspect": "portrait",
+  "view": "side",
+  "pose": "shirtless, start of a deadlift: hips back and down, knees bent, flat back, chest up, gripping a loaded barbell on the floor in front of his shins",
+  "muscles": [
+   "lower_back",
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "barbell_squat",
+  "photo": "barbell_squat.jpg",
+  "name": "Barbell Back Squat",
+  "aspect": "portrait",
+  "view": "front",
+  "pose": "shirtless, deep squat with a loaded barbell resting on his upper back, thighs parallel to the floor, chest up",
+  "muscles": [
+   "quads",
+   "glutes",
+   "adductors"
+  ]
+ },
+ {
+  "id": "rdl",
+  "photo": "rdl.jpg",
+  "name": "Romanian Deadlift",
+  "aspect": "portrait",
+  "view": "side",
+  "pose": "shirtless, hinged forward at the hips with almost straight legs and a flat back, holding a loaded barbell at mid-shin",
+  "muscles": [
+   "hamstrings",
+   "glutes",
+   "lower_back"
+  ]
+ },
+ {
+  "id": "hip_thrust",
+  "photo": "hip_thrust.jpg",
+  "name": "Barbell Hip Thrust",
+  "aspect": "landscape",
+  "view": "side",
+  "pose": "shirtless, upper back resting on a flat bench, feet flat on the floor, hips pushed up to form a straight line from knees to shoulders, loaded barbell across his hips",
+  "muscles": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "glute_bridge",
+  "photo": "glute_bridge.jpg",
+  "name": "Glute Bridge",
+  "aspect": "landscape",
+  "view": "side",
+  "pose": "shirtless, lying on his back on the floor, knees bent, feet flat, hips raised high, arms flat on the floor",
+  "muscles": [
+   "glutes",
+   "hamstrings",
+   "lower_back"
+  ]
+ },
+ {
+  "id": "lateral_raise",
+  "photo": "lateral_raise.jpg",
+  "name": "Dumbbell Lateral Raise",
+  "aspect": "portrait",
+  "view": "front",
+  "pose": "shirtless, standing facing the viewer, both arms raised straight out to the sides at shoulder height, a dumbbell in each hand",
+  "muscles": [
+   "delts",
+   "traps"
+  ]
+ },
+ {
+  "id": "skull_crusher",
+  "photo": "skull_crusher.jpg",
+  "name": "Skull Crusher",
+  "aspect": "landscape",
+  "view": "side",
+  "pose": "shirtless, lying on his back on a flat bench, upper arms vertical, elbows bent so the weight is lowered behind his head",
+  "muscles": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "russian_twist",
+  "photo": "russian_twist.jpg",
+  "name": "Russian Twist",
+  "aspect": "landscape",
+  "view": "side",
+  "pose": "shirtless, sitting on the floor leaning back, knees bent and feet lifted off the floor, rotating his torso holding a weight plate at his side",
+  "muscles": [
+   "obliques",
+   "abs",
+   "hip_flexors"
   ]
  }
 ]
