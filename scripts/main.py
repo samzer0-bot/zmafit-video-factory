@@ -4,6 +4,7 @@
     python scripts/main.py --format shorts
     python scripts/main.py --format long --topic "أفضل 5 تمارين للبطن"
 """
+import os
 import argparse
 import json
 import re
@@ -75,6 +76,14 @@ def _done_topics() -> list:
 def next_topic() -> str:
     done = _done_topics()
     done_set = {t.lower() for t in done}
+    theme = os.environ.get("TOPIC_THEME", "").strip()
+    if theme:   # شورت التغذية المجدول: موضوع جديد من Gemini في هذا المجال، بدون قائمة المواضيع
+        for _ in range(3):
+            try:
+                t = ai.new_topic(done[-60:], theme)
+                if t and t.lower() not in done_set:
+                    print(f"  موضوع ({theme}): {t}"); return t
+            except Exception as e: print("  تعذّر موضوع المجال:", e)
     if QUEUE.exists():
         lines = [l.strip() for l in QUEUE.read_text(encoding="utf-8").splitlines()]
         lines = [l for l in lines if l and not l.startswith("#")]

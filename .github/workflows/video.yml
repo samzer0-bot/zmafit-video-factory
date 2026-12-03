@@ -1,7 +1,9 @@
 name: مصنع الفيديو — Muscle Arabia
 
 on:
-  # الجدولة متوقفة (22 نوفمبر): كل الإنتاج صار فيديوهات تشريح عبر anatomy.yml — يبقى التشغيل اليدوي فقط
+  # منذ 3 ديسمبر: شورت تغذية مرتين أسبوعياً (الاثنين والخميس) — باقي الإنتاج تشريح عبر anatomy.yml
+  schedule:
+    - cron: "37 13 * * 1,4"
   workflow_dispatch:
     inputs:
       format:
@@ -27,6 +29,7 @@ jobs:
     timeout-minutes: 75
     env:
       MAKE_WEBHOOK: ${{ secrets.MAKE_WEBHOOK }}
+      TOPIC_THEME: ${{ github.event_name == 'schedule' && 'التغذية والدايت: هل أكلة أو مشروب شائع (عربي أو جزائري) يفسد الدايت أو يساعد، أخطاء الأكل الشائعة، بدائل صحية' || '' }}
 
     steps:
       - uses: actions/checkout@v4

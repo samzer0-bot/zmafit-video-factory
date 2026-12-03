@@ -28,8 +28,8 @@ TEMPLATE_GUIDE = {
  "mistake": "WRONG vs RIGHT: alternate beats with verdict 'r' (what people wrongly think works / wrong focus) and 'g' (what really works). 5-7 beats.",
  "myth": "MYTH or FACT: each beat has a short 'claim' sentence (a popular belief) and verdict 'r' if it is a myth or 'g' if it is a fact. 3 claims, at least one myth and one fact.",
  "rank": "RANKED: 3 or 4 beats ranking the muscles an exercise works, from most (#1) to least, all verdict 'g', each with 'rank'. Optionally a last beat with verdict 'r' for a muscle people wrongly expect.",
- "compare": "VERSUS: compare two exercises/poses. Fill 'compare' (left vs right) plus 3-5 beats explaining which muscles each one hits (verdict 'g' or 'r').",
- "chapters": "LONG LESSON (5+ minutes): 3-4 chapters; each beat has a 'chapter' title. 14-20 beats. Each 'say' is 2-4 full sentences of real, specific coaching (form cues, why it works, common mistakes, home variations, sets and reps).",
+ "compare": "VERSUS: compare two exercises/poses (NOT two ab/core exercises against each other — compare across body parts or variations of a big compound move like push-up or squat). Fill 'compare' (left vs right) plus 3-5 beats explaining which muscles each one hits (verdict 'g' or 'r').",
+ "chapters": "LONG LESSON (6-8 minutes): 4 chapters; each beat has a 'chapter' title. 18-24 beats. Each 'say' is 2-4 full sentences of real, specific coaching (form cues, why it works, common mistakes, home variations, sets and reps).",
 }
 
 
@@ -53,12 +53,17 @@ def next_planned(fmt, hist):
     return None
 
 
+# أوزان القوالب حسب الأداء (مقارنة 3 ديسمبر): «العضلات المستهدفة» و«الخطأ» الأقوى، myth و compare الأضعف
+WEIGHTS = {"rank": 4, "mistake": 4, "compare": 1, "myth": 1}
+
+
 def pick_template(fmt, hist):
     mine = [h for h in hist if h["lang"] == LANG and h["format"] == fmt]
     opts = TEMPLATES[fmt][:]
-    recent = [h["template"] for h in mine[-(len(opts) - 1):]] if len(opts) > 1 else []
+    if len(opts) == 1: return opts[0]
+    recent = [h["template"] for h in mine[-1:]]   # لا نكرر القالب السابق مباشرة
     cand = [t for t in opts if t not in recent] or opts
-    return random.choice(cand)
+    return random.choices(cand, weights=[WEIGHTS.get(t, 1) for t in cand])[0]
 
 
 def ask_json(prompt, tokens=16384):
@@ -102,7 +107,7 @@ def gemini_content(template, fmt, hist, plan=None):
              "outro_say must naturally invite viewers to get their personalized 4-week home workout plan from zmafit.com "
              "(link in the description), then to subscribe. cta must be short, e.g. \"Plan in description\".")
     prompt = f"""You are the head coach and scriptwriter of a fitness YouTube channel ({config.BRAND}, {config.SITE}).
-Create ONE {'YouTube Short (25-45 seconds total narration)' if short else 'long YouTube video (5-7 minutes of narration)'} using animated anatomy drawings.
+Create ONE {'YouTube Short (25-45 seconds total narration)' if short else 'long YouTube video (6-8 minutes of narration)'} using animated anatomy drawings.
 Template: {template.upper()} — {TEMPLATE_GUIDE[template]}
 
 Available drawings (pose id: description | muscles that can be highlighted):

@@ -299,18 +299,20 @@ def generate(topic: str, fmt: str = "shorts") -> dict:
     return data
 
 
-def new_topic(recent: list) -> str:
+def new_topic(recent: list, theme: str = "") -> str:
     """يقترح موضوعاً جديداً عندما تفرغ قائمة المواضيع، مع تجنّب المواضيع الأخيرة."""
     en = config.CHANNEL_LANG == "en"
     avoid = "\n".join(f"- {t}" for t in recent[-60:]) or "-"
     if en:
         prompt = (f"Suggest ONE new topic for a short fitness video on the YouTube channel {config.BRAND} "
-                  "(fat loss, home workouts, healthy habits). It must be clearly different from these "
+                  + (f"about: {theme}. " if theme else "(fat loss, home workouts, healthy habits). ") +
+                  "It must be clearly different from these "
                   f"recent topics:\n{avoid}\n\nReply with the topic only, one line, under 70 characters, "
                   "no quotes, no emojis.")
     else:
         prompt = (f"اقترح موضوعاً واحداً جديداً لفيديو لياقة قصير لقناة يوتيوب {config.BRAND} "
-                  "(خسارة الدهون، تمارين منزلية، عادات صحية). يجب أن يختلف بوضوح عن هذه المواضيع الأخيرة:\n"
+                  + (f"في مجال: {theme}. " if theme else "(خسارة الدهون، تمارين منزلية، عادات صحية). ") +
+                  "يجب أن يختلف بوضوح عن هذه المواضيع الأخيرة:\n"
                   f"{avoid}\n\nأجب بالموضوع فقط في سطر واحد أقل من 70 حرفاً، بدون علامات تنصيص ولا رموز.")
     raw = ask({"contents": [{"parts": [{"text": prompt}]}],
                "generationConfig": {"temperature": 1.0}})
