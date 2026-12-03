@@ -173,8 +173,8 @@
  "db_fly": {
   "name": "Dumbbell Fly",
   "fails": 1,
-  "last": "2026-12-03T18:48:55.796785+00:00",
-  "status": "rejected"
+  "last": "2026-12-03T19:06:06.882032+00:00",
+  "status": "added"
  },
  "pullup_top": {
   "name": "Pull-up top position",

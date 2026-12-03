@@ -116,5 +116,10 @@
   "desc": "Pull-up (wide grip): seen from behind, hanging from the bar at the top of the pull-up, knees bent, feet crossed (back view)",
   "added": "2026-12-03",
   "auto": true
+ },
+ "db_fly": {
+  "desc": "Incline Dumbbell Fly: lying on an incline bench, arms opened wide to the sides with a slight elbow bend, a dumbbell in each hand at chest level (side view)",
+  "added": "2026-12-03",
+  "auto": true
  }
 }
