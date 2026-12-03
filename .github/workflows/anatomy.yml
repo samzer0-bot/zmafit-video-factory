@@ -5,6 +5,8 @@ on:
   schedule:
     - cron: "23 18 * * *"        # Muscle Arabia — شورت يومياً 19:23 بتوقيت الجزائر
     - cron: "27 21 * * *"        # ZMAFIT — Short daily (4:27pm US Eastern)
+    - cron: "37 13 * * 1,4"      # Muscle Arabia — شورت تغذية برسومات التشريح، الاثنين والخميس
+    - cron: "37 16 * * 1,4"      # احتياطي — شورت تغذية
     - cron: "13 11 * * 2,4,6"    # Muscle Arabia — فيديو طويل الثلاثاء والخميس والسبت
     - cron: "11 16 * * 3,0"      # ZMAFIT — long video Wed & Sun
     # مواعيد احتياطية: جدولة GitHub تتأخر ساعات أو تُسقط التشغيل أحياناً.
@@ -21,7 +23,8 @@ on:
     inputs:
       lang: {description: "ar / en", type: choice, options: [ar, en], default: ar}
       format: {description: "الصيغة", type: choice, options: [shorts, long], default: shorts}
-      template: {description: "قالب محدد (اختياري): mistake, myth, rank, compare, chapters", required: false, default: ""}
+      template: {description: "قالب محدد (اختياري): mistake, myth, rank, compare, nutrition, chapters", required: false, default: ""}
+      dry_run: {description: "معاينة فقط (بدون نشر على يوتيوب)", type: boolean, default: false}
 
 permissions:
   contents: write
@@ -42,19 +45,22 @@ jobs:
         id: cfg
         run: |
           S="${{ github.event.schedule }}"
+          T="${{ inputs.template }}"
           case "$S" in
+            "37 13 * * 1,4"|"37 16 * * 1,4")                       L=ar; F=shorts; T=nutrition ;;
             "23 18 * * *"|"43 20 * * *"|"13 23 * * *")          L=ar; F=shorts ;;
             "27 21 * * *"|"47 22 * * *"|"49 23 * * *")          L=en; F=shorts ;;
             "13 11 * * 2,4,6"|"13 14 * * 2,4,6"|"13 18 * * 2,4,6") L=ar; F=long ;;
             "11 16 * * 3,0"|"11 19 * * 3,0"|"21 22 * * 3,0")    L=en; F=long ;;
             *) L="${{ inputs.lang }}"; F="${{ inputs.format }}" ;;
           esac
-          echo "lang=$L" >> $GITHUB_OUTPUT; echo "format=$F" >> $GITHUB_OUTPUT
+          echo "lang=$L" >> $GITHUB_OUTPUT; echo "format=$F" >> $GITHUB_OUTPUT; echo "template=$T" >> $GITHUB_OUTPUT
       - name: هل نُشر فيديو اليوم بالفعل؟ (لمنع التكرار مع المواعيد الاحتياطية)
         id: guard
         env:
           L: ${{ steps.cfg.outputs.lang }}
           F: ${{ steps.cfg.outputs.format }}
+          T: ${{ steps.cfg.outputs.template }}
           EV: ${{ github.event_name }}
         run: |
           git pull -q --ff-only || true
@@ -66,7 +72,8 @@ jobs:
               try: h = json.load(open("assets/anatomy/history.json", encoding="utf-8"))
               except Exception: h = []
               if any(x.get("date", "")[:10] == today and x.get("lang") == os.environ["L"]
-                     and x.get("format") == os.environ["F"] for x in h):
+                     and x.get("format") == os.environ["F"]
+                     and (x.get("template") == "nutrition") == (os.environ["T"] == "nutrition") for x in h):
                   skip = "true"
           print("already published today:", skip)
           open(os.environ["GITHUB_OUTPUT"], "a").write(f"skip={skip}\n")
@@ -86,7 +93,7 @@ jobs:
           LEAD_MAGNET_URL_AR: ${{ vars.LEAD_MAGNET_URL_AR }}
           LEAD_MAGNET_URL_EN: ${{ vars.LEAD_MAGNET_URL_EN }}
           YT_PRIVACY: public
-        run: python scripts/anatomy_main.py --format ${{ steps.cfg.outputs.format }} --template "${{ inputs.template }}"
+        run: python scripts/anatomy_main.py --format ${{ steps.cfg.outputs.format }} --template "${{ steps.cfg.outputs.template }}"
       - name: نشر الإصدار
         if: steps.guard.outputs.skip != 'true'
         id: rel
@@ -101,7 +108,7 @@ jobs:
           echo "video_url=$BASE/$B.mp4" >> $GITHUB_OUTPUT
           echo "thumb_url=$BASE/$B.jpg" >> $GITHUB_OUTPUT
       - name: إشعار Make (يوتيوب + فيسبوك)
-        if: steps.guard.outputs.skip != 'true'
+        if: steps.guard.outputs.skip != 'true' && inputs.dry_run != true
         env:
           HOOK: ${{ steps.cfg.outputs.lang == 'en' && secrets.MAKE_WEBHOOK_EN || secrets.MAKE_WEBHOOK }}
           VIDEO_URL: ${{ steps.rel.outputs.video_url }}
@@ -119,7 +126,7 @@ jobs:
           print(urllib.request.urlopen(req, timeout=120).read().decode()[:200])
           PY
       - name: إرسال إلى تيليغرام (جاهز لتيك توك)
-        if: steps.guard.outputs.skip != 'true' && steps.cfg.outputs.lang == 'en' && steps.cfg.outputs.format == 'shorts'
+        if: steps.guard.outputs.skip != 'true' && inputs.dry_run != true && steps.cfg.outputs.lang == 'en' && steps.cfg.outputs.format == 'shorts'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -139,7 +146,7 @@ jobs:
                           f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage"], check=True)
           PY
       - name: حفظ السجل (لمنع التكرار)
-        if: steps.guard.outputs.skip != 'true'
+        if: steps.guard.outputs.skip != 'true' && inputs.dry_run != true
         run: |
           git config user.name "video-factory"; git config user.email "actions@github.com"
           git add assets/anatomy/history.json || true
