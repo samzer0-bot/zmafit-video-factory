@@ -5,8 +5,6 @@ on:
   schedule:
     - cron: "23 18 * * *"        # Muscle Arabia — شورت يومياً 19:23 بتوقيت الجزائر
     - cron: "27 21 * * *"        # ZMAFIT — Short daily (4:27pm US Eastern)
-    - cron: "37 13 * * 1,4"      # Muscle Arabia — شورت تغذية برسومات التشريح، الاثنين والخميس
-    - cron: "37 16 * * 1,4"      # احتياطي — شورت تغذية
     - cron: "13 11 * * 2,4,6"    # Muscle Arabia — فيديو طويل الثلاثاء والخميس والسبت
     - cron: "11 16 * * 3,0"      # ZMAFIT — long video Wed & Sun
     # مواعيد احتياطية: جدولة GitHub تتأخر ساعات أو تُسقط التشغيل أحياناً.
@@ -23,7 +21,7 @@ on:
     inputs:
       lang: {description: "ar / en", type: choice, options: [ar, en], default: ar}
       format: {description: "الصيغة", type: choice, options: [shorts, long], default: shorts}
-      template: {description: "قالب محدد (اختياري): mistake, myth, rank, compare, nutrition, chapters", required: false, default: ""}
+      template: {description: "قالب محدد (اختياري): mistake, myth, rank, compare, chapters", required: false, default: ""}
       dry_run: {description: "معاينة فقط (بدون نشر على يوتيوب)", type: boolean, default: false}
 
 permissions:
@@ -47,7 +45,6 @@ jobs:
           S="${{ github.event.schedule }}"
           T="${{ inputs.template }}"
           case "$S" in
-            "37 13 * * 1,4"|"37 16 * * 1,4")                       L=ar; F=shorts; T=nutrition ;;
             "23 18 * * *"|"43 20 * * *"|"13 23 * * *")          L=ar; F=shorts ;;
             "27 21 * * *"|"47 22 * * *"|"49 23 * * *")          L=en; F=shorts ;;
             "13 11 * * 2,4,6"|"13 14 * * 2,4,6"|"13 18 * * 2,4,6") L=ar; F=long ;;

@@ -29,7 +29,7 @@ STYLE = ("Detailed anatomical pencil illustration in the exact style of the refe
          "athletic, short buzz cut, short beard, black athletic shorts, black running sneakers with white soles. "
          "ONLY the working muscles listed are colored in vivid flat red-orange (same red-orange as the reference) with the fiber "
          "texture visible through the color; every other muscle stays grayscale. Pure plain white background, full body visible, "
-         "centered, generous even margins. No text, no labels, no arrows, no watermark, no logo.")
+         "centered, generous even margins. Any equipment (dumbbells, barbell, bench) is drawn in the same grayscale pencil style, never red. No text, no labels, no arrows, no watermark, no logo.")
 
 
 def jload(p, default):
@@ -51,11 +51,13 @@ def ask_json(parts, tokens=4096):
 def propose(n, cat, log):
     failed = [f"{k} ({v.get('name', '')})" for k, v in log.items() if v.get("fails", 0) >= 2]
     have = {k: v["desc"] for k, v in cat.items()}
-    d = ask_json([{"text": f"""We have anatomy drawings of these home/bodyweight exercises: {json.dumps(have)}.
+    d = ask_json([{"text": f"""We have anatomy drawings of these exercises: {json.dumps(have)}.
 Already tried and failed — the image model cannot draw them; do NOT propose these or variants of them: {failed}.
-Propose {n} NEW, popular, trending home exercises (no gym machines) that are easy to draw as ONE clear static frame
-STRONGLY prefer standing exercises seen from the front or side (squat/lunge/raise/hinge/stretch variations, standing core moves),
-then kneeling ones. Avoid: lying on the floor, supporting body weight on hands/forearms, hanging, twists, holding objects.
+Propose {n} NEW, popular fitness and BODYBUILDING exercises that are easy to draw as ONE clear static frame.
+At least two of them must be classic bodybuilding exercises with free weights (dumbbells or a barbell), e.g. curls, presses, raises, rows,
+squats, deadlift lockout, shrugs — the rest can be bodyweight. STRONGLY prefer STANDING positions seen from the front or side
+(standing or seated upright on a bench is fine). Avoid: lying on the floor or bench, supporting body weight on hands/forearms, hanging,
+twists, machines and cables. In "pose", describe exactly what he holds and where (e.g. "a dumbbell in each hand at shoulder height").
 Return JSON: {{"exercises": [{{"id": "short_snake_case_id", "name": "Exercise name",
 "aspect": "portrait or landscape", "pose": "precise single-frame body position, which way he faces, what touches the floor",
 "view": "front / side / back / three-quarter",

@@ -29,7 +29,6 @@ TEMPLATE_GUIDE = {
  "myth": "MYTH or FACT: each beat has a short 'claim' sentence (a popular belief) and verdict 'r' if it is a myth or 'g' if it is a fact. 3 claims, at least one myth and one fact.",
  "rank": "RANKED: 3 or 4 beats ranking the muscles an exercise works, from most (#1) to least, all verdict 'g', each with 'rank'. Optionally a last beat with verdict 'r' for a muscle people wrongly expect.",
  "compare": "VERSUS: compare two exercises/poses (NOT two ab/core exercises against each other — compare across body parts or variations of a big compound move like push-up or squat). Fill 'compare' (left vs right) plus 3-5 beats explaining which muscles each one hits (verdict 'g' or 'r').",
- "nutrition": "NUTRITION THROUGH THE MUSCLES: a food/diet topic explained with the body drawings (e.g. why abs don't show without fat loss, protein and muscle repair after training, a popular Arab/Algerian food or drink and what it does to fat loss or performance, eating before/after home workouts). Each beat shows a pose and the muscles/area concerned; verdict 'r' for the wrong habit/belief, 'g' for the right one, with a practical tip in 'say'. 5-7 beats. Honest, evidence-based, no medical claims or extreme diets. The title is about the food question itself (never put the word 'anatomy'/'التشريح' in the title).",
  "chapters": "LONG LESSON (6-8 minutes): 4 chapters; each beat has a 'chapter' title. 18-24 beats. Each 'say' is 2-4 full sentences of real, specific coaching (form cues, why it works, common mistakes, home variations, sets and reps).",
 }
 
@@ -88,20 +87,22 @@ def gemini_content(template, fmt, hist, plan=None):
     recent = (now - timedelta(days=7)).date().isoformat()
     cat = "\n".join(f"- {k}{' (NEW)' if v.get('added', '') >= recent else ''}: {v['desc']} | muscles: {', '.join(m for m in AV.POSES.get(k, {}) if not m.startswith('_'))}" for k, v in CATALOG.items() if k in AV.POSES)
     lang_rules = ("Write ALL on-screen text and narration in natural, energetic Modern Standard Arabic (simple, clear). "
-                  "Audience: Arab beginners training at home without equipment."
+                  "Audience: Arab men and women doing fitness and bodybuilding, at home or in the gym. "
+                  "Topics are ALWAYS exercises and how they work the muscles (form, mistakes, which muscle works, variations) — never nutrition or diet."
                   if not EN else
                   "Write ALL text in punchy, natural American English. Audience: busy people training at home.")
-    if template == "nutrition":
-        topic_rule = ("Pick a fresh, specific NUTRITION topic (food, drinks, protein, fat loss, belly fat, meal timing around training, "
-                      "popular Arab/Algerian foods) and connect it clearly to the muscles shown in the drawings.\n"
-                      f"Do NOT reuse these topics of this channel: {mine}")
-    elif plan:
+    niche = ("NICHE (strict): bodyweight training at home with no equipment, and the anatomy of the muscles each exercise works.\n"
+             "Never cover nutrition, diets, meals, supplements, weight-loss products, gym machines, dumbbells or barbells, medical or injury treatment,\n"
+             "or anything outside this niche." if EN else
+             "NICHE (strict): EXERCISES ONLY — fitness and bodybuilding (bodyweight, dumbbells, barbell, gym) and the anatomy of the muscles each exercise works.\n"
+             "Never cover nutrition, diets, meals, supplements, medical or injury treatment, or anything that is not an exercise.")
+    if plan:
         topic_rule = (f"TOPIC (fixed by our monthly plan, do not change it): {plan['topic']}\n"
                       f"Planned title: {plan.get('title', '')} (keep this meaning; the 'title' field may be this exact title).\n"
                       f"Build the video mainly with these drawings: {', '.join(plan.get('poses') or [])}.")
     else:
-        topic_rule = ("Pick a fresh, specific, genuinely useful topic that fits the template and the drawings (an exercise, a muscle, a common mistake or myth).\n"
-                      "Inspired by what trends now in home fitness (abs, glutes, triceps, V-taper shoulders, legs, push-ups, squats), but with original angle and wording.\n"
+        topic_rule = ("Pick a fresh, specific, genuinely useful EXERCISE topic that fits the template and the drawings (an exercise, a muscle, a common mistake or myth about training) — only exercises shown in the drawings (bodyweight, dumbbell, barbell, gym), never nutrition.\n"
+                      "Inspired by what trends now in fitness and bodybuilding (abs, glutes, triceps, V-taper shoulders, legs, push-ups, squats), but with original angle and wording.\n"
                       f"Do NOT reuse these topics of this channel: {mine}\n"
                       f"Do NOT use these topics recently covered by our other channel: {other_recent}")
     short = fmt == "shorts"
@@ -120,9 +121,7 @@ Available drawings (pose id: description | muscles that can be highlighted):
 Use ONLY these pose ids and ONLY the listed muscle ids for each pose. Prefer drawings marked (NEW) when they fit the topic.
 
 {topic_rule}
-NICHE (strict): bodyweight training at home with no equipment, and the anatomy of the muscles each exercise works.
-Never cover nutrition, diets, meals, supplements, weight-loss products, gym machines, dumbbells or barbells, medical or injury treatment,
-or anything outside this niche. Every beat must show one of the drawings above and teach which muscle works and why.
+{niche} Every beat must show one of the drawings above and teach which muscle works and why.
 {lang_rules}
 {offer}
 Accuracy matters: only state anatomy and training facts that are correct and widely accepted. No invented statistics or percentages.
