@@ -266,5 +266,113 @@
   "fails": 0,
   "last": "2026-12-03T20:07:18.602671+00:00",
   "status": "added"
+ },
+ "decline_bench_press": {
+  "name": "Decline Barbell Bench Press",
+  "fails": 0,
+  "last": "2026-12-03T20:16:44.308377+00:00",
+  "status": "added"
+ },
+ "cable_crossover": {
+  "name": "Standing Cable Crossover",
+  "fails": 1,
+  "last": "2026-12-03T20:19:53.078631+00:00",
+  "status": "rejected"
+ },
+ "overhead_press": {
+  "name": "Standing Barbell Overhead Press",
+  "fails": 0,
+  "last": "2026-12-03T20:20:30.137142+00:00",
+  "status": "added"
+ },
+ "seated_db_press": {
+  "name": "Seated Dumbbell Shoulder Press",
+  "fails": 0,
+  "last": "2026-12-03T20:22:28.209884+00:00",
+  "status": "added"
+ },
+ "hammer_curl": {
+  "name": "Dumbbell Hammer Curl",
+  "fails": 1,
+  "last": "2026-12-03T20:22:29.973274+00:00",
+  "status": "rejected"
+ },
+ "cable_pushdown": {
+  "name": "Triceps Cable Pushdown",
+  "fails": 1,
+  "last": "2026-12-03T20:22:32.227703+00:00",
+  "status": "rejected"
+ },
+ "overhead_triceps": {
+  "name": "Seated Overhead Triceps Extension",
+  "fails": 1,
+  "last": "2026-12-03T20:22:33.837245+00:00",
+  "status": "rejected"
+ },
+ "barbell_curl": {
+  "name": "Standing Barbell Curl",
+  "fails": 1,
+  "last": "2026-12-03T20:22:35.437948+00:00",
+  "status": "rejected"
+ },
+ "concentration_curl": {
+  "name": "Concentration Curl",
+  "fails": 1,
+  "last": "2026-12-03T20:22:36.933010+00:00",
+  "status": "rejected"
+ },
+ "leg_press": {
+  "name": "Leg Press Machine",
+  "fails": 1,
+  "last": "2026-12-03T20:22:38.277222+00:00",
+  "status": "rejected"
+ },
+ "bulgarian_split_squat": {
+  "name": "Bulgarian Split Squat",
+  "fails": 1,
+  "last": "2026-12-03T20:22:40.015179+00:00",
+  "status": "rejected"
+ },
+ "leg_extension": {
+  "name": "Leg Extension Machine",
+  "fails": 1,
+  "last": "2026-12-03T20:22:41.468787+00:00",
+  "status": "rejected"
+ },
+ "seated_calf_raise": {
+  "name": "Seated Calf Raise",
+  "fails": 1,
+  "last": "2026-12-03T20:22:43.251701+00:00",
+  "status": "rejected"
+ },
+ "goblet_squat": {
+  "name": "Dumbbell Goblet Squat",
+  "fails": 1,
+  "last": "2026-12-03T20:22:44.629957+00:00",
+  "status": "rejected"
+ },
+ "db_lunge": {
+  "name": "Dumbbell Lunge",
+  "fails": 1,
+  "last": "2026-12-03T20:22:46.019239+00:00",
+  "status": "rejected"
+ },
+ "cable_crunch": {
+  "name": "Kneeling Cable Crunch",
+  "fails": 1,
+  "last": "2026-12-03T20:22:48.038100+00:00",
+  "status": "rejected"
+ },
+ "db_shrug": {
+  "name": "Dumbbell Shrug",
+  "fails": 1,
+  "last": "2026-12-03T20:22:49.321293+00:00",
+  "status": "rejected"
+ },
+ "standing_calf_raise": {
+  "name": "Standing Calf Raise with Dumbbells",
+  "fails": 1,
+  "last": "2026-12-03T20:22:50.719032+00:00",
+  "status": "rejected"
  }
 }

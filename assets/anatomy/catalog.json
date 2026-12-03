@@ -146,5 +146,20 @@
   "desc": "Skull Crusher: shirtless, lying on his back on a flat bench, upper arms vertical, elbows bent so the weight is lowered behind his head (side view)",
   "added": "2026-12-03",
   "auto": true
+ },
+ "decline_bench_press": {
+  "desc": "Decline Barbell Bench Press: shirtless, lying on a decline bench, pressing a loaded barbell up above his chest (side view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "overhead_press": {
+  "desc": "Standing Barbell Overhead Press: shirtless, standing tall, a loaded barbell locked out straight overhead (side view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "seated_db_press": {
+  "desc": "Seated Dumbbell Shoulder Press: shirtless, sitting on a bench facing the viewer, pressing two dumbbells overhead (front view)",
+  "added": "2026-12-03",
+  "auto": true
  }
 }
