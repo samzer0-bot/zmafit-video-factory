@@ -1,0 +1,20 @@
+[
+ {"id": "bench_press", "photo": "bench_press.jpg", "name": "Barbell Bench Press", "aspect": "landscape", "view": "side",
+  "pose": "lying on his back on a flat bench, feet flat on the floor, holding a loaded barbell with straight arms above his chest", "muscles": ["chest", "triceps", "delts"]},
+ {"id": "incline_db_press", "photo": "incline_db_press.jpg", "name": "Incline Dumbbell Press", "aspect": "landscape", "view": "side",
+  "pose": "lying on an incline bench, pressing two dumbbells up above his upper chest", "muscles": ["chest", "delts", "triceps"]},
+ {"id": "db_fly", "photo": "db_fly.jpg", "name": "Dumbbell Fly", "aspect": "landscape", "view": "side",
+  "pose": "lying on a flat bench, arms opened wide to the sides with a slight elbow bend, a dumbbell in each hand", "muscles": ["chest", "delts"]},
+ {"id": "bench_dip", "photo": "bench_dip.jpg", "name": "Bench Dip", "aspect": "landscape", "view": "side",
+  "pose": "hands on the edge of a bench behind him, legs straight forward on the floor, hips lowered in front of the bench, elbows bent", "muscles": ["triceps", "delts", "chest"]},
+ {"id": "pullup", "photo": "pullup.jpg", "name": "Pull-up (wide grip)", "aspect": "portrait", "view": "back",
+  "pose": "seen from behind, hanging from a pull-up bar with a wide overhand grip, pulling himself up, elbows bent", "muscles": ["lats", "traps", "biceps"]},
+ {"id": "pullup_top", "photo": "pullup_top.jpg", "name": "Pull-up top position", "aspect": "portrait", "view": "back",
+  "pose": "seen from behind at the top of a pull-up, chin above the bar, knees bent and feet crossed behind", "muscles": ["lats", "traps", "biceps"]},
+ {"id": "chinup", "photo": "chinup.jpg", "name": "Chin-up (reverse grip)", "aspect": "portrait", "view": "back",
+  "pose": "seen from behind, hanging from a bar with a shoulder-width underhand grip, pulling up", "muscles": ["biceps", "lats", "forearms"]},
+ {"id": "hanging_knee_raise", "photo": "hanging_knee_raise.jpg", "name": "Hanging Knee Raise", "aspect": "portrait", "view": "front",
+  "pose": "facing the viewer, hanging from a bar with straight arms, knees raised up toward the chest", "muscles": ["abs", "hip_flexors", "obliques"]},
+ {"id": "lying_leg_raise", "photo": "lying_leg_raise.jpg", "name": "Lying Leg Raise", "aspect": "landscape", "view": "side",
+  "pose": "lying flat on his back on a mat, arms at his sides, both straight legs raised up at about 60 degrees", "muscles": ["abs", "hip_flexors"]}
+]

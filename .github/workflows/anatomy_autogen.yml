@@ -6,7 +6,7 @@ on:
     - cron: "41 3 */2 * *"
   workflow_dispatch:
     inputs:
-      count: {description: "عدد التمارين", default: "2", required: false}
+      count: {description: "عدد التمارين، أو refs لتحويل صور المستخدم", default: "2", required: false}
 
 permissions:
   contents: write
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   gen:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     env:
       PYTHONUNBUFFERED: "1"
     steps:

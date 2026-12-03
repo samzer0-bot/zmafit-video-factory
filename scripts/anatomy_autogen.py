@@ -77,13 +77,25 @@ def cloudflare(e, seed, dest):
     ref = Image.open(rp if rp.exists() else A / "front.jpg").convert("RGB"); ref.thumbnail((500, 500))
     buf = io.BytesIO(); ref.save(buf, "PNG")
     w, h = (768, 1344) if e.get("aspect") == "portrait" else (1344, 768)
-    prompt = (f"Image 0 is the style and character reference; redraw the SAME man in the SAME drawing style but in a NEW body position. {STYLE} Exercise: {e['name']}. "
+    photo = A / "refs" / e["photo"] if e.get("photo") else None
+    if photo:
+        prompt = (f"Image 0 is the STYLE and CHARACTER reference. Image 1 is a POSE reference photo: copy EXACTLY the body position, "
+                  f"limb angles, camera angle and equipment (bench, bar, dumbbells, mat) of image 1, but redraw it as the man from image 0 "
+                  f"in the drawing style of image 0. {STYLE} Exercise: {e['name']}. ")
+    else:
+        prompt = (f"Image 0 is the style and character reference; redraw the SAME man in the SAME drawing style but in a NEW body position. {STYLE} Exercise: {e['name']}. ")
+    prompt += (
               f"Pose ({e.get('view', 'side')} view): {e['pose']}. Red muscles: {', '.join(e['muscles'])}.")
+    imgs = [buf.getvalue()]
+    if photo:
+        ph = Image.open(photo).convert("RGB"); ph.thumbnail((640, 640)); pb = io.BytesIO(); ph.save(pb, "PNG"); imgs.append(pb.getvalue())
     b = uuid.uuid4().hex; body = b""
     for k, v in {"prompt": prompt, "width": str(w), "height": str(h), "seed": str(seed)}.items():
         body += f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
-    body += (f"--{b}\r\nContent-Disposition: form-data; name=\"input_image_0\"; filename=\"ref.png\"\r\n"
-             f"Content-Type: image/png\r\n\r\n").encode() + buf.getvalue() + f"\r\n--{b}--\r\n".encode()
+    for i, data in enumerate(imgs):
+        body += (f"--{b}\r\nContent-Disposition: form-data; name=\"input_image_{i}\"; filename=\"ref{i}.png\"\r\n"
+                 f"Content-Type: image/png\r\n\r\n").encode() + data + b"\r\n"
+    body += f"--{b}--\r\n".encode()
     req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{CF_ACC}/ai/run/@cf/black-forest-labs/flux-2-klein-4b",
                                  data=body, headers={"Authorization": f"Bearer {CF_TOK}", "Content-Type": f"multipart/form-data; boundary={b}"})
     try:
@@ -136,14 +148,19 @@ Return JSON: {{"pose_correct": bool, "pose_issue": "short", "style_ok": bool, "m
 
 
 def main():
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 2
+    arg = sys.argv[1] if len(sys.argv) > 1 else "2"
     if not (CF_ACC and CF_TOK): sys.exit("✗ CF_ACCOUNT_ID / CF_API_TOKEN غير موجودة")
     poses, cat, log = jload(POSES, {}), jload(CAT, {}), jload(LOG, {})
     added = []
-    for e in propose(n, cat, log):
+    if arg == "refs":   # رسومات من صور المستخدم (وضعية مرجعية) — كل تمرين لم يُضف بعد
+        todo = [e for e in jload(A / "refs" / "refs.json", []) if e["id"] not in poses]
+    else:
+        todo = propose(int(arg), cat, log)
+    tries = 5 if arg == "refs" else 3
+    for e in todo:
         print(f"• {e['id']} — {e['name']} | {e['muscles']}")
         best = None
-        for v in range(3):
+        for v in range(tries):
             p = OUT / f"{e['id']}_{v + 1}.png"
             if not cloudflare(e, int(time.time()) % 100000 + v, p): continue
             ok, d, seeds = review(e, p)
