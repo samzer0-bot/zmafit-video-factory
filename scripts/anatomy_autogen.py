@@ -61,6 +61,7 @@ Return JSON: {{"exercises": [{{"id": "short_snake_case_id", "name": "Exercise na
 "view": "front / side / back / three-quarter",
 "ref": "id of the existing drawing above whose BODY POSITION is closest (used as pose reference)", "muscles": ["2-3 ids from {MUSCLES}"]}}]}}"""}])
     out = []
+    if isinstance(d, list): d = {"exercises": d}
     for e in d.get("exercises", []):
         eid = re.sub(r"[^a-z0-9_]", "", str(e.get("id", "")).lower())[:20]
         if eid and eid not in cat and eid not in failed and eid not in [x["id"] for x in out]:
