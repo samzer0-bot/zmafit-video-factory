@@ -443,5 +443,18 @@
    "calfraise",
    "front"
   ]
+ },
+ {
+  "date": "2026-12-03T21:10:19.577269+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "myth",
+  "topic": "Push-ups only work your chest? (triceps, shoulders, core)",
+  "plan_id": "en-s11",
+  "poses": [
+   "back",
+   "pushup",
+   "pushup3q"
+  ]
  }
 ]
