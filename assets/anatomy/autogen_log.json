@@ -8,8 +8,8 @@
  "bench_dip": {
   "name": "Bench Dip",
   "fails": 2,
-  "last": "2026-11-21T23:24:50.606318+00:00",
-  "status": "rejected"
+  "last": "2026-12-03T18:49:34.329675+00:00",
+  "status": "added"
  },
  "side_plank": {
   "name": "Side Plank",
@@ -35,12 +35,14 @@
  "pullup": {
   "name": "Pull-up",
   "fails": 2,
-  "status": "rejected"
+  "status": "added",
+  "last": "2026-12-03T18:50:11.745032+00:00"
  },
  "chinup": {
   "name": "Chin-up",
-  "fails": 2,
-  "status": "rejected"
+  "fails": 3,
+  "status": "rejected",
+  "last": "2026-12-03T18:54:22.299128+00:00"
  },
  "plank": {
   "name": "Forearm Plank",
@@ -154,6 +156,42 @@
   "name": "Bodyweight Squat",
   "fails": 1,
   "last": "2026-12-03T18:29:19.251945+00:00",
+  "status": "rejected"
+ },
+ "bench_press": {
+  "name": "Barbell Bench Press",
+  "fails": 0,
+  "last": "2026-12-03T18:44:38.570100+00:00",
+  "status": "added"
+ },
+ "incline_db_press": {
+  "name": "Incline Dumbbell Press",
+  "fails": 0,
+  "last": "2026-12-03T18:45:25.350283+00:00",
+  "status": "added"
+ },
+ "db_fly": {
+  "name": "Dumbbell Fly",
+  "fails": 1,
+  "last": "2026-12-03T18:48:55.796785+00:00",
+  "status": "rejected"
+ },
+ "pullup_top": {
+  "name": "Pull-up top position",
+  "fails": 0,
+  "last": "2026-12-03T18:50:55.776224+00:00",
+  "status": "added"
+ },
+ "hanging_knee_raise": {
+  "name": "Hanging Knee Raise",
+  "fails": 0,
+  "last": "2026-12-03T18:57:01.251852+00:00",
+  "status": "added"
+ },
+ "lying_leg_raise": {
+  "name": "Lying Leg Raise",
+  "fails": 1,
+  "last": "2026-12-03T19:00:49.767885+00:00",
   "status": "rejected"
  }
 }

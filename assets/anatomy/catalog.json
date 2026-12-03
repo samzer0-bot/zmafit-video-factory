@@ -96,5 +96,35 @@
   "desc": "Dumbbell Shoulder Press: standing tall facing forward, holding a dumbbell in each hand at shoulder height with elbows bent out to the sides, both feet flat on the floor (front view)",
   "added": "2026-12-03",
   "auto": true
+ },
+ "bench_press": {
+  "desc": "Barbell Bench Press: lying on his back on a flat bench, feet flat on the floor, holding a loaded barbell with straight arms above his chest (side view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "incline_db_press": {
+  "desc": "Incline Dumbbell Press: lying on an incline bench, pressing two dumbbells up above his upper chest (side view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "bench_dip": {
+  "desc": "Bench Dip: hands on the edge of a bench behind him, legs straight forward on the floor, hips lowered in front of the bench, elbows bent (side view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "pullup": {
+  "desc": "Pull-up (wide grip): seen from behind, hanging from a pull-up bar with a wide overhand grip, pulling himself up, elbows bent (back view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "pullup_top": {
+  "desc": "Pull-up top position: seen from behind at the top of a pull-up, chin above the bar, knees bent and feet crossed behind (back view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "hanging_knee_raise": {
+  "desc": "Hanging Knee Raise: facing the viewer, hanging from a bar with straight arms, knees raised up toward the chest (front view)",
+  "added": "2026-12-03",
+  "auto": true
  }
 }
