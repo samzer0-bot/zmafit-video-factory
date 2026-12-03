@@ -86,5 +86,15 @@
   "desc": "Standing Quad Stretch: Standing tall on one straight leg facing forward, opposite knee bent fully backward with heel held close to the glute by the same-side hand, torso upright and facing front (front view)",
   "added": "2026-11-29",
   "auto": true
+ },
+ "bicep_curl": {
+  "desc": "Dumbbell Bicep Curl: standing tall facing forward, holding a dumbbell in each hand with arms fully extended down by the sides, palms facing forward, both feet flat on the floor (front view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "shoulder_press": {
+  "desc": "Dumbbell Shoulder Press: standing tall facing forward, holding a dumbbell in each hand at shoulder height with elbows bent out to the sides, both feet flat on the floor (front view)",
+  "added": "2026-12-03",
+  "auto": true
  }
 }

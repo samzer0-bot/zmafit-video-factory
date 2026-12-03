@@ -131,5 +131,29 @@
   "fails": 1,
   "last": "2026-12-01T22:10:39.564182+00:00",
   "status": "rejected"
+ },
+ "bicep_curl": {
+  "name": "Dumbbell Bicep Curl",
+  "fails": 0,
+  "last": "2026-12-03T18:23:01.375672+00:00",
+  "status": "added"
+ },
+ "shoulder_press": {
+  "name": "Dumbbell Shoulder Press",
+  "fails": 0,
+  "last": "2026-12-03T18:25:17.053915+00:00",
+  "status": "added"
+ },
+ "calf_raise": {
+  "name": "Standing Calf Raise",
+  "fails": 1,
+  "last": "2026-12-03T18:27:15.419733+00:00",
+  "status": "rejected"
+ },
+ "bodyweight_squat": {
+  "name": "Bodyweight Squat",
+  "fails": 1,
+  "last": "2026-12-03T18:29:19.251945+00:00",
+  "status": "rejected"
  }
 }
