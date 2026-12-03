@@ -201,5 +201,216 @@
    "abs",
    "hip_flexors"
   ]
+ },
+ {
+  "id": "decline_bench_press",
+  "photo": "decline_bench_press.jpg",
+  "name": "Decline Barbell Bench Press",
+  "aspect": "landscape",
+  "view": "side",
+  "pose": "shirtless, lying on a decline bench, pressing a loaded barbell up above his chest",
+  "muscles": [
+   "chest",
+   "triceps"
+  ]
+ },
+ {
+  "id": "cable_crossover",
+  "photo": "cable_crossover.jpg",
+  "name": "Standing Cable Crossover",
+  "aspect": "portrait",
+  "view": "front",
+  "pose": "shirtless, standing facing the viewer, feet apart, pulling two cable handles down so the hands meet in front of his hips",
+  "muscles": [
+   "chest",
+   "delts"
+  ]
+ },
+ {
+  "id": "overhead_press",
+  "photo": "overhead_press.jpg",
+  "name": "Standing Barbell Overhead Press",
+  "aspect": "portrait",
+  "view": "side",
+  "pose": "shirtless, standing tall, a loaded barbell locked out straight overhead",
+  "muscles": [
+   "delts",
+   "triceps",
+   "traps"
+  ]
+ },
+ {
+  "id": "seated_db_press",
+  "photo": "seated_db_press.jpg",
+  "name": "Seated Dumbbell Shoulder Press",
+  "aspect": "portrait",
+  "view": "front",
+  "pose": "shirtless, sitting on a bench facing the viewer, pressing two dumbbells overhead",
+  "muscles": [
+   "delts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "hammer_curl",
+  "photo": "hammer_curl.jpg",
+  "name": "Dumbbell Hammer Curl",
+  "aspect": "portrait",
+  "view": "front",
+  "pose": "shirtless, standing facing the viewer, curling two dumbbells to shoulder height with palms facing in",
+  "muscles": [
+   "biceps",
+   "forearms"
+  ]
+ },
+ {
+  "id": "cable_pushdown",
+  "photo": "cable_pushdown.jpg",
+  "name": "Triceps Cable Pushdown",
+  "aspect": "portrait",
+  "view": "side",
+  "pose": "shirtless, standing, upper arms at his sides, arms straight down pushing a cable bar to his thighs",
+  "muscles": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "overhead_triceps",
+  "photo": "overhead_triceps.jpg",
+  "name": "Seated Overhead Triceps Extension",
+  "aspect": "portrait",
+  "view": "side",
+  "pose": "shirtless, sitting on a bench with back support, holding one dumbbell with both hands behind his head, elbows pointing up",
+  "muscles": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "barbell_curl",
+  "photo": "barbell_curl.jpg",
+  "name": "Standing Barbell Curl",
+  "aspect": "portrait",
+  "view": "side",
+  "pose": "shirtless, standing, curling a loaded barbell up to chest height, elbows at his sides",
+  "muscles": [
+   "biceps",
+   "forearms"
+  ]
+ },
+ {
+  "id": "concentration_curl",
+  "photo": "concentration_curl.jpg",
+  "name": "Concentration Curl",
+  "aspect": "portrait",
+  "view": "front",
+  "pose": "shirtless, sitting on a bench leaning forward, elbow resting on his inner thigh, curling a dumbbell",
+  "muscles": [
+   "biceps"
+  ]
+ },
+ {
+  "id": "leg_press",
+  "photo": "leg_press.jpg",
+  "name": "Leg Press Machine",
+  "aspect": "landscape",
+  "view": "side",
+  "pose": "shirtless, sitting reclined in a leg press machine, feet on the platform, knees bent at 90 degrees",
+  "muscles": [
+   "quads",
+   "glutes"
+  ]
+ },
+ {
+  "id": "bulgarian_split_squat",
+  "photo": "bulgarian_split_squat.jpg",
+  "name": "Bulgarian Split Squat",
+  "aspect": "landscape",
+  "view": "side",
+  "pose": "shirtless, rear foot on a bench behind him, front thigh parallel to the floor, a dumbbell in each hand",
+  "muscles": [
+   "quads",
+   "glutes"
+  ]
+ },
+ {
+  "id": "leg_extension",
+  "photo": "leg_extension.jpg",
+  "name": "Leg Extension Machine",
+  "aspect": "portrait",
+  "view": "side",
+  "pose": "shirtless, sitting in a leg extension machine with his legs straight out in front",
+  "muscles": [
+   "quads"
+  ]
+ },
+ {
+  "id": "seated_calf_raise",
+  "photo": "seated_calf_raise.jpg",
+  "name": "Seated Calf Raise",
+  "aspect": "portrait",
+  "view": "side",
+  "pose": "shirtless, sitting on a bench at a calf raise machine, heels raised up",
+  "muscles": [
+   "calves"
+  ]
+ },
+ {
+  "id": "goblet_squat",
+  "photo": "goblet_squat.jpg",
+  "name": "Dumbbell Goblet Squat",
+  "aspect": "portrait",
+  "view": "front",
+  "pose": "shirtless, deep squat facing the viewer, holding one dumbbell vertically at his chest",
+  "muscles": [
+   "quads",
+   "glutes",
+   "adductors"
+  ]
+ },
+ {
+  "id": "db_lunge",
+  "photo": "db_lunge.jpg",
+  "name": "Dumbbell Lunge",
+  "aspect": "landscape",
+  "view": "side",
+  "pose": "shirtless, lunge with both knees bent at 90 degrees, a dumbbell in each hand at his sides",
+  "muscles": [
+   "quads",
+   "glutes"
+  ]
+ },
+ {
+  "id": "cable_crunch",
+  "photo": "cable_crunch.jpg",
+  "name": "Kneeling Cable Crunch",
+  "aspect": "portrait",
+  "view": "side",
+  "pose": "shirtless, kneeling on the floor, holding a cable rope beside his head, torso curled down toward the floor",
+  "muscles": [
+   "abs",
+   "obliques"
+  ]
+ },
+ {
+  "id": "db_shrug",
+  "photo": "db_shrug.jpg",
+  "name": "Dumbbell Shrug",
+  "aspect": "portrait",
+  "view": "front",
+  "pose": "shirtless, standing facing the viewer, dumbbells hanging at his sides, shoulders lifted high toward his ears",
+  "muscles": [
+   "traps"
+  ]
+ },
+ {
+  "id": "standing_calf_raise",
+  "photo": "standing_calf_raise.jpg",
+  "name": "Standing Calf Raise with Dumbbells",
+  "aspect": "portrait",
+  "view": "side",
+  "pose": "shirtless, standing tall on tiptoes on a small step, a dumbbell in each hand",
+  "muscles": [
+   "calves"
+  ]
  }
 ]
