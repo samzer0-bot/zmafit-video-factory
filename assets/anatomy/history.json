@@ -416,5 +416,19 @@
    "crunch",
    "front"
   ]
+ },
+ {
+  "date": "2026-12-03T18:22:35.301999+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "Bodyweight legs: squat, lunge, step-up, wall sit",
+  "plan_id": "en-l06",
+  "poses": [
+   "lunge",
+   "squat",
+   "stepup",
+   "wallsit"
+  ]
  }
 ]
