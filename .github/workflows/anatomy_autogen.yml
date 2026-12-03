@@ -3,7 +3,7 @@ name: مصنع الرسومات التلقائي (Anatomy drawings autogen)
 # كل يومين: تمرينان جديدان → Cloudflare يرسم → Gemini Vision يفحص → المقبول يدخل المكتبة
 on:
   schedule:
-    - cron: "41 3 */2 * *"
+    - cron: "41 3 * * *"
   workflow_dispatch:
     inputs:
       count: {description: "عدد التمارين، أو refs لتحويل صور المستخدم", default: "2", required: false}

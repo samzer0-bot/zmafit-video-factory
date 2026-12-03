@@ -72,6 +72,9 @@ Return JSON: {{"exercises": [{{"id": "short_snake_case_id", "name": "Exercise na
     return out[:n]
 
 
+QUOTA = {"out": False}   # نفدت حصة Cloudflare المجانية اليومية → نتوقف ونكمل في التشغيل القادم
+
+
 def cloudflare(e, seed, dest):
     rp = A / f"{e.get('ref', '')}.jpg"
     ref = Image.open(rp if rp.exists() else A / "front.jpg").convert("RGB"); ref.thumbnail((500, 500))
@@ -104,7 +107,9 @@ def cloudflare(e, seed, dest):
         if img:
             dest.write_bytes(base64.b64decode(img)); return True
     except Exception as ex:
-        print("  cloudflare failed:", ex, getattr(ex, "read", lambda: b"")()[:200])
+        body_ = getattr(ex, "read", lambda: b"")()[:200]
+        print("  cloudflare failed:", ex, body_)
+        if b"daily free allocation" in body_: QUOTA["out"] = True
     return False
 
 
@@ -152,8 +157,10 @@ def main():
     if not (CF_ACC and CF_TOK): sys.exit("✗ CF_ACCOUNT_ID / CF_API_TOKEN غير موجودة")
     poses, cat, log = jload(POSES, {}), jload(CAT, {}), jload(LOG, {})
     added = []
-    if arg == "refs":   # رسومات من صور المستخدم (وضعية مرجعية) — كل تمرين لم يُضف بعد
-        todo = [e for e in jload(A / "refs" / "refs.json", []) if e["id"] not in poses]
+    pending = [e for e in jload(A / "refs" / "refs.json", []) if e["id"] not in poses
+               and log.get(e["id"], {}).get("ref_fails", 0) < 1]
+    if arg == "refs" or pending:   # صور المستخدم المعلّقة لها الأولوية (حتى في التشغيل المجدول)
+        arg = "refs"; todo = pending
     else:
         todo = propose(int(arg), cat, log)
     tries = 5 if arg == "refs" else 3
@@ -162,12 +169,16 @@ def main():
         best = None
         for v in range(tries):
             p = OUT / f"{e['id']}_{v + 1}.png"
-            if not cloudflare(e, int(time.time()) % 100000 + v, p): continue
+            if not cloudflare(e, int(time.time()) % 100000 + v, p):
+                if QUOTA["out"]: break
+                continue
             ok, d, seeds = review(e, p)
             print(f"  نسخة {v + 1}: {'✓ مقبولة' if ok else '✗ مرفوضة'} — {d.get('pose_issue', '')} | {list(seeds)}")
             (OUT / f"{e['id']}_{v + 1}.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
             if ok and (best is None or len(seeds) > len(best[1])): best = (p, seeds)
             if ok: break
+        if QUOTA["out"] and not best:
+            print("  ⏸ نفدت الحصة اليومية — الباقي في التشغيل القادم"); break
         rec = log.setdefault(e["id"], {"name": e["name"], "fails": 0})
         rec["last"] = datetime.now(timezone.utc).isoformat()
         if best:
@@ -179,6 +190,7 @@ def main():
             rec["status"] = "added"; added.append(e["id"])
         else:
             rec["fails"] += 1; rec["status"] = "rejected"
+            if arg == "refs": rec["ref_fails"] = rec.get("ref_fails", 0) + 1
     POSES.write_text(json.dumps(poses, indent=1), encoding="utf-8")
     CAT.write_text(json.dumps(cat, indent=1, ensure_ascii=False), encoding="utf-8")
     LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")

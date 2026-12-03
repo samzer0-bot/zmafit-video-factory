@@ -271,7 +271,8 @@
   "name": "Decline Barbell Bench Press",
   "fails": 0,
   "last": "2026-12-03T20:16:44.308377+00:00",
-  "status": "added"
+  "status": "added",
+  "ref_fails": 1
  },
  "cable_crossover": {
   "name": "Standing Cable Crossover",
