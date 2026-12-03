@@ -90,32 +90,6 @@
   ]
  },
  {
-  "id": "barbell_row",
-  "photo": "barbell_row2.jpg",
-  "name": "Bent-over Barbell Row",
-  "aspect": "portrait",
-  "view": "side",
-  "pose": "shirtless, standing bent forward at the hips about 45 degrees with a flat back, knees slightly bent, pulling a loaded barbell toward his lower belly",
-  "muscles": [
-   "lats",
-   "traps",
-   "lower_back"
-  ]
- },
- {
-  "id": "deadlift",
-  "photo": "deadlift2.jpg",
-  "name": "Barbell Deadlift",
-  "aspect": "portrait",
-  "view": "side",
-  "pose": "shirtless, start of a deadlift: hips back and down, knees bent, flat back, chest up, gripping a loaded barbell on the floor in front of his shins",
-  "muscles": [
-   "lower_back",
-   "glutes",
-   "hamstrings"
-  ]
- },
- {
   "id": "barbell_squat",
   "photo": "barbell_squat.jpg",
   "name": "Barbell Back Squat",
@@ -126,19 +100,6 @@
    "quads",
    "glutes",
    "adductors"
-  ]
- },
- {
-  "id": "rdl",
-  "photo": "rdl.jpg",
-  "name": "Romanian Deadlift",
-  "aspect": "portrait",
-  "view": "side",
-  "pose": "shirtless, hinged forward at the hips with almost straight legs and a flat back, holding a loaded barbell at mid-shin",
-  "muscles": [
-   "hamstrings",
-   "glutes",
-   "lower_back"
   ]
  },
  {
@@ -154,31 +115,6 @@
   ]
  },
  {
-  "id": "glute_bridge",
-  "photo": "glute_bridge.jpg",
-  "name": "Glute Bridge",
-  "aspect": "landscape",
-  "view": "side",
-  "pose": "shirtless, lying on his back on the floor, knees bent, feet flat, hips raised high, arms flat on the floor",
-  "muscles": [
-   "glutes",
-   "hamstrings",
-   "lower_back"
-  ]
- },
- {
-  "id": "lateral_raise",
-  "photo": "lateral_raise.jpg",
-  "name": "Dumbbell Lateral Raise",
-  "aspect": "portrait",
-  "view": "front",
-  "pose": "shirtless, standing facing the viewer, both arms raised straight out to the sides at shoulder height, a dumbbell in each hand",
-  "muscles": [
-   "delts",
-   "traps"
-  ]
- },
- {
   "id": "skull_crusher",
   "photo": "skull_crusher.jpg",
   "name": "Skull Crusher",
@@ -187,19 +123,6 @@
   "pose": "shirtless, lying on his back on a flat bench, upper arms vertical, elbows bent so the weight is lowered behind his head",
   "muscles": [
    "triceps"
-  ]
- },
- {
-  "id": "russian_twist",
-  "photo": "russian_twist.jpg",
-  "name": "Russian Twist",
-  "aspect": "landscape",
-  "view": "side",
-  "pose": "shirtless, sitting on the floor leaning back, knees bent and feet lifted off the floor, rotating his torso holding a weight plate at his side",
-  "muscles": [
-   "obliques",
-   "abs",
-   "hip_flexors"
   ]
  },
  {
