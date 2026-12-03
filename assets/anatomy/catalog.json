@@ -121,5 +121,30 @@
   "desc": "Incline Dumbbell Fly: lying on an incline bench, arms opened wide to the sides with a slight elbow bend, a dumbbell in each hand at chest level (side view)",
   "added": "2026-12-03",
   "auto": true
+ },
+ "barbell_row": {
+  "desc": "Bent-over Barbell Row: standing bent forward at the hips about 45 degrees with a flat back, knees slightly bent, holding a loaded barbell with straight arms below his knees (side view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "db_row": {
+  "desc": "One-Arm Dumbbell Row: one knee and one hand on a flat bench, back flat and parallel to the floor, the other hand pulling a dumbbell up to his hip (side view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "deadlift_top": {
+  "desc": "Barbell Deadlift (lockout): standing tall at the top of a deadlift, holding a loaded barbell at his thighs with straight arms (front view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "pullup_start": {
+  "desc": "Pull-up (dead hang): seen from behind, hanging from a pull-up bar with straight arms and a wide grip, feet off the floor, knees bent (back view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "pushup_down": {
+  "desc": "Push-up (bottom position): bottom of a push-up: body straight in a plank line, chest close to the floor, elbows bent (side view)",
+  "added": "2026-12-03",
+  "auto": true
  }
 }

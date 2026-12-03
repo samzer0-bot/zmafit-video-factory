@@ -193,5 +193,47 @@
   "fails": 1,
   "last": "2026-12-03T19:00:49.767885+00:00",
   "status": "rejected"
+ },
+ "barbell_row": {
+  "name": "Bent-over Barbell Row",
+  "fails": 0,
+  "last": "2026-12-03T19:34:30.461117+00:00",
+  "status": "added"
+ },
+ "db_row": {
+  "name": "One-Arm Dumbbell Row",
+  "fails": 0,
+  "last": "2026-12-03T19:35:20.100837+00:00",
+  "status": "added"
+ },
+ "deadlift": {
+  "name": "Barbell Deadlift (start)",
+  "fails": 1,
+  "last": "2026-12-03T19:38:30.585419+00:00",
+  "status": "rejected"
+ },
+ "deadlift_top": {
+  "name": "Barbell Deadlift (lockout)",
+  "fails": 0,
+  "last": "2026-12-03T19:39:21.708725+00:00",
+  "status": "added"
+ },
+ "lat_pulldown": {
+  "name": "Lat Pulldown",
+  "fails": 1,
+  "last": "2026-12-03T19:42:32.164806+00:00",
+  "status": "rejected"
+ },
+ "pullup_start": {
+  "name": "Pull-up (dead hang)",
+  "fails": 0,
+  "last": "2026-12-03T19:43:16.644597+00:00",
+  "status": "added"
+ },
+ "pushup_down": {
+  "name": "Push-up (bottom position)",
+  "fails": 0,
+  "last": "2026-12-03T19:44:01.563828+00:00",
+  "status": "added"
  }
 }
