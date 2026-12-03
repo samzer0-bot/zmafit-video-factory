@@ -112,18 +112,8 @@
   "added": "2026-12-03",
   "auto": true
  },
- "pullup": {
-  "desc": "Pull-up (wide grip): seen from behind, hanging from a pull-up bar with a wide overhand grip, pulling himself up, elbows bent (back view)",
-  "added": "2026-12-03",
-  "auto": true
- },
  "pullup_top": {
-  "desc": "Pull-up top position: seen from behind at the top of a pull-up, chin above the bar, knees bent and feet crossed behind (back view)",
-  "added": "2026-12-03",
-  "auto": true
- },
- "hanging_knee_raise": {
-  "desc": "Hanging Knee Raise: facing the viewer, hanging from a bar with straight arms, knees raised up toward the chest (front view)",
+  "desc": "Pull-up (wide grip): seen from behind, hanging from the bar at the top of the pull-up, knees bent, feet crossed (back view)",
   "added": "2026-12-03",
   "auto": true
  }
