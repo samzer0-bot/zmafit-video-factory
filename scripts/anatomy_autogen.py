@@ -128,7 +128,7 @@ Return JSON: {{"pose_correct": bool, "pose_issue": "short", "style_ok": bool, "m
             if box.sum() < 300: continue                     # لا يوجد لون أحمر داخل المربع
             i = int(np.argmin((xs - cx) ** 2 + (ys - cy) ** 2))  # نلصق النقطة بأقرب بكسل أحمر
             name = m.get("name") if m.get("name") in MUSCLES else "other"
-            key = name if m.get("worked") else "_" + name
+            key = name if (m.get("worked") and name in e["muscles"]) else "_" + name
             seeds.setdefault(key, []).append([int(xs[i]), int(ys[i])])
     worked = [k for k in seeds if not k.startswith("_")]
     ok = bool(d.get("pose_correct")) and bool(d.get("style_ok")) and len(worked) >= 1
