@@ -430,5 +430,18 @@
    "stepup",
    "wallsit"
   ]
+ },
+ {
+  "date": "2026-12-03T20:06:24.698121+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "myth",
+  "topic": "خرافات عضلة السمانة وتمرين رفع الكعبين",
+  "plan_id": "ar-s11",
+  "poses": [
+   "back",
+   "calfraise",
+   "front"
+  ]
  }
 ]
