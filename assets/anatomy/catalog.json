@@ -131,5 +131,25 @@
   "desc": "Push-up (bottom position): bottom of a push-up: body straight in a plank line, chest close to the floor, elbows bent (side view)",
   "added": "2026-12-03",
   "auto": true
+ },
+ "barbell_squat": {
+  "desc": "Barbell Back Squat: shirtless, deep squat with a loaded barbell resting on his upper back, thighs parallel to the floor, chest up (front view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "hip_thrust": {
+  "desc": "Barbell Hip Thrust: shirtless, upper back resting on a flat bench, feet flat on the floor, hips pushed up to form a straight line from knees to shoulders, loaded barbell across his hips (side view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "skull_crusher": {
+  "desc": "Skull Crusher: shirtless, lying on his back on a flat bench, upper arms vertical, elbows bent so the weight is lowered behind his head (side view)",
+  "added": "2026-12-03",
+  "auto": true
+ },
+ "russian_twist": {
+  "desc": "Russian Twist: shirtless, sitting on the floor leaning back, knees bent and feet lifted off the floor, rotating his torso holding a weight plate at his side (side view)",
+  "added": "2026-12-03",
+  "auto": true
  }
 }

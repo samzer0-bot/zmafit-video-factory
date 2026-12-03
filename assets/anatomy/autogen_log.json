@@ -1,8 +1,8 @@
 {
  "glute_bridge": {
   "name": "Glute Bridge",
-  "fails": 2,
-  "last": "2026-11-21T23:20:04.830074+00:00",
+  "fails": 3,
+  "last": "2026-12-03T20:00:43.024396+00:00",
   "status": "rejected"
  },
  "bench_dip": {
@@ -67,7 +67,8 @@
  "hip_thrust": {
   "name": "Hip Thrust",
   "fails": 2,
-  "status": "rejected"
+  "status": "added",
+  "last": "2026-12-03T19:57:57.912452+00:00"
  },
  "single_leg_bridge": {
   "name": "Single-leg Glute Bridge",
@@ -196,9 +197,9 @@
  },
  "barbell_row": {
   "name": "Bent-over Barbell Row",
-  "fails": 0,
-  "last": "2026-12-03T19:34:30.461117+00:00",
-  "status": "added"
+  "fails": 1,
+  "last": "2026-12-03T19:48:49.971715+00:00",
+  "status": "rejected"
  },
  "db_row": {
   "name": "One-Arm Dumbbell Row",
@@ -208,8 +209,8 @@
  },
  "deadlift": {
   "name": "Barbell Deadlift (start)",
-  "fails": 1,
-  "last": "2026-12-03T19:38:30.585419+00:00",
+  "fails": 2,
+  "last": "2026-12-03T19:51:57.229822+00:00",
   "status": "rejected"
  },
  "deadlift_top": {
@@ -234,6 +235,36 @@
   "name": "Push-up (bottom position)",
   "fails": 0,
   "last": "2026-12-03T19:44:01.563828+00:00",
+  "status": "added"
+ },
+ "barbell_squat": {
+  "name": "Barbell Back Squat",
+  "fails": 0,
+  "last": "2026-12-03T19:53:59.100146+00:00",
+  "status": "added"
+ },
+ "rdl": {
+  "name": "Romanian Deadlift",
+  "fails": 1,
+  "last": "2026-12-03T19:57:19.133534+00:00",
+  "status": "rejected"
+ },
+ "lateral_raise": {
+  "name": "Dumbbell Lateral Raise",
+  "fails": 1,
+  "last": "2026-12-03T20:04:24.671620+00:00",
+  "status": "rejected"
+ },
+ "skull_crusher": {
+  "name": "Skull Crusher",
+  "fails": 0,
+  "last": "2026-12-03T20:05:04.732949+00:00",
+  "status": "added"
+ },
+ "russian_twist": {
+  "name": "Russian Twist",
+  "fails": 0,
+  "last": "2026-12-03T20:07:18.602671+00:00",
   "status": "added"
  }
 }
