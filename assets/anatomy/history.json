@@ -456,5 +456,29 @@
    "pushup",
    "pushup3q"
   ]
+ },
+ {
+  "date": "2026-12-04T09:57:43.369498+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "خريطة عضلات الجسم للمبتدئين: من الأمام والخلف والجانب",
+  "plan_id": "ar-l05",
+  "poses": [
+   "back",
+   "barbell_squat",
+   "bench_press",
+   "bicep_curl",
+   "biceps",
+   "calfraise",
+   "db_row",
+   "front",
+   "hip_thrust",
+   "kickback",
+   "pullup_top",
+   "pushup",
+   "side",
+   "squat"
+  ]
  }
 ]
