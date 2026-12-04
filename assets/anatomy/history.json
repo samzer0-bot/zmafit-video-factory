@@ -480,5 +480,17 @@
    "side",
    "squat"
   ]
+ },
+ {
+  "date": "2026-12-04T10:51:01.573875+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "mistake",
+  "topic": "Mountain climber mistakes (hips, speed)",
+  "plan_id": "en-s12",
+  "poses": [
+   "climber",
+   "highplank"
+  ]
  }
 ]
