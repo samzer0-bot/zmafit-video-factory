@@ -492,5 +492,17 @@
    "climber",
    "highplank"
   ]
+ },
+ {
+  "date": "2026-12-04T11:40:32.328235+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "compare",
+  "topic": "السكوات العادي مقابل سكوات السومو",
+  "plan_id": "ar-s12",
+  "poses": [
+   "squat",
+   "sumo"
+  ]
  }
 ]
