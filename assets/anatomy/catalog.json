@@ -156,5 +156,55 @@
   "desc": "Seated Dumbbell Shoulder Press: shirtless, sitting on a bench facing the viewer, pressing two dumbbells overhead (front view)",
   "added": "2026-12-03",
   "auto": true
+ },
+ "cable_pushdown": {
+  "desc": "Triceps Cable Pushdown: shirtless, standing, upper arms at his sides, arms straight down pushing a cable bar to his thighs (side view)",
+  "added": "2026-12-04",
+  "auto": true
+ },
+ "overhead_triceps": {
+  "desc": "Seated Overhead Triceps Extension: shirtless, sitting on a bench with back support, holding one dumbbell with both hands behind his head, elbows pointing up (side view)",
+  "added": "2026-12-04",
+  "auto": true
+ },
+ "barbell_curl": {
+  "desc": "Standing Barbell Curl: shirtless, standing, curling a loaded barbell up to chest height, elbows at his sides (side view)",
+  "added": "2026-12-04",
+  "auto": true
+ },
+ "leg_press": {
+  "desc": "Leg Press Machine: shirtless, sitting reclined in a leg press machine, feet on the platform, knees bent at 90 degrees (side view)",
+  "added": "2026-12-04",
+  "auto": true
+ },
+ "bulgarian_split_squat": {
+  "desc": "Bulgarian Split Squat: shirtless, rear foot on a bench behind him, front thigh parallel to the floor, a dumbbell in each hand (side view)",
+  "added": "2026-12-04",
+  "auto": true
+ },
+ "leg_extension": {
+  "desc": "Leg Extension Machine: shirtless, sitting in a leg extension machine with his legs straight out in front (side view)",
+  "added": "2026-12-04",
+  "auto": true
+ },
+ "seated_calf_raise": {
+  "desc": "Seated Calf Raise: shirtless, sitting on a bench at a calf raise machine, heels raised up (side view)",
+  "added": "2026-12-04",
+  "auto": true
+ },
+ "goblet_squat": {
+  "desc": "Dumbbell Goblet Squat: shirtless, deep squat facing the viewer, holding one dumbbell vertically at his chest (front view)",
+  "added": "2026-12-04",
+  "auto": true
+ },
+ "db_lunge": {
+  "desc": "Dumbbell Lunge: shirtless, lunge with both knees bent at 90 degrees, a dumbbell in each hand at his sides (side view)",
+  "added": "2026-12-04",
+  "auto": true
+ },
+ "cable_crunch": {
+  "desc": "Kneeling Cable Crunch: shirtless, kneeling on the floor, holding a cable rope beside his head, torso curled down toward the floor (side view)",
+  "added": "2026-12-04",
+  "auto": true
  }
 }
