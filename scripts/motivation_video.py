@@ -235,7 +235,7 @@ def thumbnail(clip, P, out):
     for x in range(1280):
         grad.putpixel((x, 0), int(170 * max(0, (x - 500) / 780)))
     im.alpha_composite(Image.merge("RGBA", [Image.new("L", (1280, 720), 0)] * 3 + [grad.resize((1280, 720))]))
-    words = P["title"].split()
+    words = P.get("thumb_lines") or P["title"].split()
     size = min(fit(w_, 660, 200) for w_ in words)
     ys = [190, 420] if len(words) == 2 else [300]
     for w_, y in zip(words, ys):
