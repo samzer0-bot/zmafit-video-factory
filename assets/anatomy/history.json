@@ -528,5 +528,19 @@
    "squat",
    "wallsit"
   ]
+ },
+ {
+  "date": "2026-12-05T19:44:19.592424+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "الفخذ الداخلي والحركة الجانبية: السومو والطعن الجانبي",
+  "plan_id": "ar-l06",
+  "poses": [
+   "front",
+   "side",
+   "sidelunge",
+   "sumo"
+  ]
  }
 ]
