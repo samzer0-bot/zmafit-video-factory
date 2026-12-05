@@ -1,0 +1,73 @@
+name: تحفيز 6 ساعات بدون موسيقى (ملف واحد)
+
+# 12 جزءاً × 30 دقيقة تُنتج بالتوازي، ثم تُدمج في ملف واحد motivation_6h.mp4 داخل إصدار GitHub.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs: {tag: "${{ steps.t.outputs.tag }}"}
+    steps:
+      - id: t
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          TAG="motivation6h-$(date -u +%Y%m%d-%H%M)"
+          gh release create "$TAG" -R "${{ github.repository }}" --title "تحفيز 6 ساعات بدون موسيقى ($TAG)" --notes "تحفيز رياضي 6 ساعات" --prerelease
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    env: {PYTHONUNBUFFERED: "1", REQUIRE_TTS: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pillow numpy edge-tts
+      - name: إنتاج الجزء ${{ matrix.part }}
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/motivation_long.py --part ${{ matrix.part }}
+      - name: رفع الجزء
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          P=$(printf '%02d' ${{ matrix.part }})
+          gh release upload "${{ needs.prep.outputs.tag }}" out/long/part_$P.mp4 --clobber
+
+  join:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pillow numpy
+      - name: دمج الأجزاء في ملف واحد + الصورة المصغرة
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prep.outputs.tag }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          mkdir -p out/long && cd out/long
+          gh release download "$TAG" -p 'part_*.mp4'
+          ls part_*.mp4 | sort | sed "s/.*/file '&'/" > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy -movflags +faststart motivation_6h.mp4
+          rm part_*.mp4
+          ls -la
+          cd ../.. && python scripts/motivation_long.py --thumb
+          cd out/long
+          SIZE=$(stat -c %s motivation_6h.mp4)
+          if [ "$SIZE" -lt 2140000000 ]; then gh release upload "$TAG" motivation_6h.mp4 --clobber; else echo "الملف أكبر من حد GitHub (2GB) — الأجزاء متاحة في الإصدار"; fi
+          gh release upload "$TAG" motivation_6h.jpg motivation_6h.json --clobber
