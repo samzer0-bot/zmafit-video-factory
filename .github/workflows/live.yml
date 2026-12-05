@@ -1,0 +1,96 @@
+name: بث مباشر — تمرّن معي (5-6 ساعات)
+
+# 1) render: ينتج كل ساعة في جهاز مستقل (بالتوازي، ~30 دقيقة) ويرفعها في إصدار GitHub.
+# 2) stream: يبث الساعات مباشرة إلى يوتيوب (RTMP) — يحتاج السر YT_STREAM_KEY.
+#    حد GitHub للمهمة 6 ساعات، لذلك البث يتوقف تلقائياً عند 5 ساعات و50 دقيقة كحد أقصى.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "render = إنتاج فقط | stream = بث إصدار جاهز | both = إنتاج ثم بث", type: choice, options: [render, stream, both], default: render}
+      hours: {description: "عدد الساعات (1-6)", type: choice, options: ["1", "2", "3", "4", "5", "6"], default: "6"}
+      tag: {description: "للبث فقط: اسم الإصدار الجاهز (مثل live-20261205-1200). فارغ = آخر إصدار live", required: false, default: ""}
+      full_file: {description: "دمج الساعات في ملف واحد live_full.mp4 (لرفعه كفيديو عادي)", type: boolean, default: true}
+
+permissions:
+  contents: write
+
+jobs:
+  prep:
+    if: inputs.mode != 'stream'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.t.outputs.tag }}
+      matrix: ${{ steps.t.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: t
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          TAG="live-$(date -u +%Y%m%d-%H%M)"
+          gh release create "$TAG" --title "بث مباشر — تمرّن معي ($TAG)" --notes "ساعات البث المباشر" --prerelease
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+          echo "matrix=$(python3 -c "print(list(range(1, ${{ inputs.hours }} + 1)))")" >> $GITHUB_OUTPUT
+
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        hour: ${{ fromJson(needs.prep.outputs.matrix) }}
+    env: {PYTHONUNBUFFERED: "1", LIVE_REQUIRE_TTS: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pillow numpy edge-tts
+      - name: إنتاج الساعة ${{ matrix.hour }}
+        run: python scripts/live_workout.py --start ${{ matrix.hour }} --hours 1
+      - name: رفع الساعة إلى الإصدار
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release upload "${{ needs.prep.outputs.tag }}" out/live/hour_${{ matrix.hour }}.mp4 --clobber
+
+  join:
+    needs: [prep, render]
+    if: inputs.full_file && inputs.mode != 'stream'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: دمج الساعات في ملف واحد + بيانات العنوان والوصف
+        env: {GH_TOKEN: "${{ github.token }}", TAG: "${{ needs.prep.outputs.tag }}"}
+        run: |
+          mkdir -p out/live && cd out/live
+          gh release download "$TAG" -p 'hour_*.mp4'
+          ls hour_*.mp4 | sort -V | sed "s/.*/file '&'/" > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy -movflags +faststart live_full.mp4
+          ls -la
+          SIZE=$(stat -c %s live_full.mp4)
+          if [ "$SIZE" -lt 2000000000 ]; then gh release upload "$TAG" live_full.mp4 --clobber; else echo "الملف أكبر من 2GB — استعمل ملفات الساعات"; fi
+
+  stream:
+    needs: [prep, render]
+    if: always() && (inputs.mode == 'stream' || (inputs.mode == 'both' && needs.render.result == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: تحميل الساعات
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          TAG="${{ inputs.tag }}"
+          [ -z "$TAG" ] && TAG="${{ needs.prep.outputs.tag }}"
+          [ -z "$TAG" ] && TAG=$(gh release list -R "${{ github.repository }}" --limit 50 | awk -F'\t' '$3 ~ /^live-/ {print $3; exit}')
+          echo "الإصدار: $TAG"
+          gh release download "$TAG" -R "${{ github.repository }}" -p 'hour_*.mp4'
+          ls hour_*.mp4 | sort -V | sed "s/.*/file '&'/" > list.txt
+          cat list.txt
+      - name: البث المباشر إلى يوتيوب
+        env: {KEY: "${{ secrets.YT_STREAM_KEY }}"}
+        run: |
+          [ -z "$KEY" ] && { echo "أضف السر YT_STREAM_KEY (مفتاح البث من YouTube Studio)"; exit 1; }
+          # -re: بسرعة الوقت الحقيقي | copy: بدون إعادة ترميز | 21000 ثانية = 5 ساعات و50 دقيقة
+          ffmpeg -hide_banner -loglevel warning -re -f concat -safe 0 -i list.txt -t 21000 \
+            -c copy -f flv "rtmp://a.rtmp.youtube.com/live2/$KEY"
