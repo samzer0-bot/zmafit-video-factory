@@ -1,0 +1,36 @@
+name: فيديو تحفيز سينمائي (ملوك الحديد / روح المحارب)
+
+# ينتج فيديو التحفيز + الصورة المصغرة + العنوان والوصف، ويرفعها في إصدار GitHub.
+# لقطات Pexels (رخصة حرة) + صوت عربي عميق مولّد + بدون موسيقى.
+on:
+  workflow_dispatch:
+    inputs:
+      preset: {description: "royalty = ملوك الحديد | warrior = روح المحارب | both = الاثنان", type: choice, options: [both, royalty, warrior], default: both}
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: ${{ fromJson(inputs.preset == 'both' && '["royalty","warrior"]' || format('["{0}"]', inputs.preset)) }}
+    env: {PYTHONUNBUFFERED: "1", REQUIRE_TTS: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pillow numpy edge-tts
+      - name: إنتاج ${{ matrix.preset }}
+        env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}"}
+        run: python scripts/motivation_video.py ${{ matrix.preset }}
+      - name: نشر في إصدار
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          TAG="motivation-${{ matrix.preset }}-$(date -u +%Y%m%d-%H%M)"
+          TITLE=$(python -c "import json;print(json.load(open('out/motivation/${{ matrix.preset }}.json',encoding='utf-8'))['title'])")
+          gh release create "$TAG" out/motivation/${{ matrix.preset }}.{mp4,jpg,json} --title "$TITLE" --notes "فيديو تحفيز — الصورة المصغرة والوصف مرفقان" --prerelease
