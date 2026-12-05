@@ -201,5 +201,10 @@
   "desc": "Dumbbell Lunge: shirtless, lunge with both knees bent at 90 degrees, a dumbbell in each hand at his sides (side view)",
   "added": "2026-12-04",
   "auto": true
+ },
+ "cable_crunch": {
+  "desc": "Kneeling Cable Crunch: shirtless, kneeling on the floor, holding a cable rope beside his head, torso curled down toward the floor (side view)",
+  "added": "2026-12-05",
+  "auto": true
  }
 }
