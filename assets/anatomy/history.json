@@ -566,5 +566,21 @@
    "front",
    "jacks"
   ]
+ },
+ {
+  "date": "2026-12-06T23:09:42.548639+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "The push-up family: regular, decline and pike for chest, shoulders and triceps",
+  "plan_id": "en-l07",
+  "poses": [
+   "decline",
+   "highplank",
+   "pike",
+   "pushup",
+   "pushup3q",
+   "pushup_down"
+  ]
  }
 ]
