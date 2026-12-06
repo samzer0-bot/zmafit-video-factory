@@ -542,5 +542,17 @@
    "sidelunge",
    "sumo"
   ]
+ },
+ {
+  "date": "2026-12-06T00:23:58.359959+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "rank",
+  "topic": "الضغط المائل يبني أعلى الصدر؟ ترتيب العضلات",
+  "plan_id": "ar-s14",
+  "poses": [
+   "decline",
+   "pushup3q"
+  ]
  }
 ]
