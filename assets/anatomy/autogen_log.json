@@ -380,5 +380,17 @@
   "last": "2026-12-04T22:02:39.574280+00:00",
   "status": "rejected",
   "ref_fails": 1
+ },
+ "db_lateral_raise": {
+  "name": "Dumbbell Lateral Raise",
+  "fails": 1,
+  "last": "2026-12-06T12:43:19.718090+00:00",
+  "status": "rejected"
+ },
+ "barbell_upright_row": {
+  "name": "Barbell Upright Row",
+  "fails": 1,
+  "last": "2026-12-06T12:51:18.205867+00:00",
+  "status": "rejected"
  }
 }
