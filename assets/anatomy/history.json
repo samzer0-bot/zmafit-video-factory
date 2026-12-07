@@ -594,5 +594,20 @@
    "highplank",
    "side"
   ]
+ },
+ {
+  "date": "2026-12-07T01:28:51.276455+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "Glutes and hamstrings at home: kickbacks, squats, sumo squats",
+  "plan_id": "en-l08",
+  "poses": [
+   "back",
+   "kickback",
+   "side",
+   "squat",
+   "sumo"
+  ]
  }
 ]
