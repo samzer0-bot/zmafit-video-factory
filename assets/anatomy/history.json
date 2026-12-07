@@ -609,5 +609,18 @@
    "squat",
    "sumo"
   ]
+ },
+ {
+  "date": "2026-12-07T02:49:07.592126+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "myth",
+  "topic": "Home leg training isn't enough?",
+  "plan_id": "en-s15",
+  "poses": [
+   "lunge",
+   "squat",
+   "stepup"
+  ]
  }
 ]
