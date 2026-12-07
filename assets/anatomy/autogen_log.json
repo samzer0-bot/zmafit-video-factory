@@ -392,5 +392,17 @@
   "fails": 1,
   "last": "2026-12-06T12:51:18.205867+00:00",
   "status": "rejected"
+ },
+ "barbell_shrug": {
+  "name": "Barbell Shrug",
+  "fails": 1,
+  "last": "2026-12-07T14:14:35.726683+00:00",
+  "status": "rejected"
+ },
+ "standing_lateral_rai": {
+  "name": "Dumbbell Lateral Raise",
+  "fails": 1,
+  "last": "2026-12-07T14:20:56.237296+00:00",
+  "status": "rejected"
  }
 }
