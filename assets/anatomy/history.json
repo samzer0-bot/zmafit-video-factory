@@ -582,5 +582,17 @@
    "pushup3q",
    "pushup_down"
   ]
+ },
+ {
+  "date": "2026-12-07T00:32:37.097905+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "myth",
+  "topic": "خرافات البلانك",
+  "plan_id": "ar-s15",
+  "poses": [
+   "highplank",
+   "side"
+  ]
  }
 ]
