@@ -622,5 +622,17 @@
    "squat",
    "stepup"
   ]
+ },
+ {
+  "date": "2026-12-08T06:15:02.568867+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "compare",
+  "topic": "الطعن الأمامي مقابل الطعن الجانبي",
+  "plan_id": "ar-s16",
+  "poses": [
+   "lunge",
+   "sidelunge"
+  ]
  }
 ]
