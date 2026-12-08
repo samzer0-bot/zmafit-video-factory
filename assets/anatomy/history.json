@@ -646,5 +646,23 @@
    "lunge",
    "stepup"
   ]
+ },
+ {
+  "date": "2026-12-08T22:45:10.590952+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "تمارين الكارديو بوزن الجسم وعضلاتها: القفز، تسلق الجبل، رفع الركبة",
+  "plan_id": "ar-l07",
+  "poses": [
+   "calfraise",
+   "climber",
+   "front",
+   "high_knee_hold",
+   "highplank",
+   "jacks",
+   "lunge",
+   "skater_hop"
+  ]
  }
 ]
