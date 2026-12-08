@@ -395,14 +395,20 @@
  },
  "barbell_shrug": {
   "name": "Barbell Shrug",
-  "fails": 1,
-  "last": "2026-12-07T14:14:35.726683+00:00",
+  "fails": 2,
+  "last": "2026-12-08T14:56:53.785568+00:00",
   "status": "rejected"
  },
  "standing_lateral_rai": {
   "name": "Dumbbell Lateral Raise",
   "fails": 1,
   "last": "2026-12-07T14:20:56.237296+00:00",
+  "status": "rejected"
+ },
+ "dumbbell_lateral_rai": {
+  "name": "Dumbbell Lateral Raise",
+  "fails": 1,
+  "last": "2026-12-08T15:00:40.933964+00:00",
   "status": "rejected"
  }
 }
