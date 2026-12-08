@@ -634,5 +634,17 @@
    "lunge",
    "sidelunge"
   ]
+ },
+ {
+  "date": "2026-12-08T07:19:32.726508+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "mistake",
+  "topic": "Step-up mistakes (pushing off the back leg)",
+  "plan_id": "en-s16",
+  "poses": [
+   "lunge",
+   "stepup"
+  ]
  }
 ]
