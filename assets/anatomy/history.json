@@ -680,5 +680,18 @@
    "skater_hop",
    "stepup"
   ]
+ },
+ {
+  "date": "2026-12-09T03:56:35.188965+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "compare",
+  "topic": "تسلق الجبل مقابل البلانك للبطن",
+  "plan_id": "ar-s17",
+  "poses": [
+   "climber",
+   "front",
+   "highplank"
+  ]
  }
 ]
