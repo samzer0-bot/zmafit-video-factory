@@ -693,5 +693,17 @@
    "front",
    "highplank"
   ]
+ },
+ {
+  "date": "2026-12-09T06:03:56.619864+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "compare",
+  "topic": "Sumo squat vs side lunge for inner thighs",
+  "plan_id": "en-s17",
+  "poses": [
+   "sidelunge",
+   "sumo"
+  ]
  }
 ]
