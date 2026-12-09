@@ -664,5 +664,21 @@
    "lunge",
    "skater_hop"
   ]
+ },
+ {
+  "date": "2026-12-09T00:59:32.525210+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "السمانة والساق: رفع الكعبين، القفز، الصعود",
+  "plan_id": "ar-l08",
+  "poses": [
+   "back",
+   "calfraise",
+   "jacks",
+   "seated_calf_raise",
+   "skater_hop",
+   "stepup"
+  ]
  }
 ]
