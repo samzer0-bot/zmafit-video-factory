@@ -383,8 +383,8 @@
  },
  "db_lateral_raise": {
   "name": "Dumbbell Lateral Raise",
-  "fails": 1,
-  "last": "2026-12-06T12:43:19.718090+00:00",
+  "fails": 2,
+  "last": "2026-12-09T17:26:16.031985+00:00",
   "status": "rejected"
  },
  "barbell_upright_row": {
@@ -409,6 +409,12 @@
   "name": "Dumbbell Lateral Raise",
   "fails": 1,
   "last": "2026-12-08T15:00:40.933964+00:00",
+  "status": "rejected"
+ },
+ "barbell_bent_over_ro": {
+  "name": "Barbell Bent-Over Row",
+  "fails": 1,
+  "last": "2026-12-09T17:31:48.069894+00:00",
   "status": "rejected"
  }
 }
