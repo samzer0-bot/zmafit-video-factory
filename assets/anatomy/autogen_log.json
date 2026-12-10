@@ -389,8 +389,8 @@
  },
  "barbell_upright_row": {
   "name": "Barbell Upright Row",
-  "fails": 1,
-  "last": "2026-12-06T12:51:18.205867+00:00",
+  "fails": 2,
+  "last": "2026-12-10T19:08:01.696649+00:00",
   "status": "rejected"
  },
  "barbell_shrug": {
@@ -415,6 +415,12 @@
   "name": "Barbell Bent-Over Row",
   "fails": 1,
   "last": "2026-12-09T17:31:48.069894+00:00",
+  "status": "rejected"
+ },
+ "db_front_raise": {
+  "name": "Dumbbell Front Raise",
+  "fails": 1,
+  "last": "2026-12-10T19:04:12.981820+00:00",
   "status": "rejected"
  }
 }
