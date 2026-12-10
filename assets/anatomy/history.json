@@ -732,5 +732,19 @@
    "vup",
    "wallsit"
   ]
+ },
+ {
+  "date": "2026-12-10T07:50:16.105727+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "rank",
+  "topic": "الضغط لا يبني الصدر فقط: ترتيب كل العضلات",
+  "plan_id": "ar-s18",
+  "poses": [
+   "front",
+   "pushup",
+   "pushup3q",
+   "pushup_down"
+  ]
  }
 ]
