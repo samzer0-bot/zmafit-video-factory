@@ -746,5 +746,18 @@
    "pushup3q",
    "pushup_down"
   ]
+ },
+ {
+  "date": "2026-12-10T09:55:44.360330+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "rank",
+  "topic": "Lunge: muscles ranked",
+  "plan_id": "en-s18",
+  "poses": [
+   "back",
+   "lunge",
+   "side"
+  ]
  }
 ]
