@@ -705,5 +705,32 @@
    "sidelunge",
    "sumo"
   ]
+ },
+ {
+  "date": "2026-12-10T06:24:21.703645+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "Full-body home workout: which muscle each move trains",
+  "plan_id": "en-l09",
+  "poses": [
+   "back",
+   "bench_dip",
+   "calfraise",
+   "crunch",
+   "curtsy_lunge",
+   "decline",
+   "highplank",
+   "kickback",
+   "lunge",
+   "pike",
+   "pushup",
+   "pushup3q",
+   "pushup_down",
+   "squat",
+   "sumo",
+   "vup",
+   "wallsit"
+  ]
  }
 ]
