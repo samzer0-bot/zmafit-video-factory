@@ -28,7 +28,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: anatomy-${{ github.event.schedule || inputs.lang }}
+  group: anatomy-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -91,6 +91,9 @@ jobs:
           LEAD_MAGNET_URL_EN: ${{ vars.LEAD_MAGNET_URL_EN }}
           YT_PRIVACY: public
         run: python scripts/anatomy_main.py --format ${{ steps.cfg.outputs.format }} --template "${{ steps.cfg.outputs.template }}"
+      - name: عرض بيانات الفيديو
+        if: steps.guard.outputs.skip != 'true'
+        run: cat out/latest.json
       - name: نشر الإصدار
         if: steps.guard.outputs.skip != 'true'
         id: rel
