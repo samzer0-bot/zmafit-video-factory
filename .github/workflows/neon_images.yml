@@ -25,6 +25,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q pillow
+      - name: Keep images already drawn (only new shots are drawn)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download neon-images -D neon_out -p "*.png" || true
       - name: Draw images
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}

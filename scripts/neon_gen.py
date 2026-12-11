@@ -65,7 +65,12 @@ def main():
             dest = out / f"{s['id']}_{v + 1}.png"
             if dest.exists(): continue
             imgs = [mref]
-            if s.get("photo") and (REFS / s["photo"]).exists():
+            if s.get("from") and (out / f"{s['from']}.png").exists():
+                imgs.append(png(Image.open(out / f"{s['from']}.png"), 768))
+                lead = ("Image 0 is the CHARACTER and STYLE reference. Image 1 is the OTHER FRAME of the SAME shot: keep exactly "
+                        "the same camera angle, framing, zoom, lighting, floor and equipment as image 1, same mannequin; change ONLY "
+                        "the body position as described. ")
+            elif s.get("photo") and (REFS / s["photo"]).exists():
                 imgs.append(png(Image.open(REFS / s["photo"]), 640))
                 lead = ("Image 0 is the CHARACTER and STYLE reference: draw exactly this mannequin, same material, lighting and studio. "
                         "Image 1 is a POSE reference photo only: copy its body position, limb angles, camera angle and equipment, "
