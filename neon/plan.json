@@ -1,0 +1,12 @@
+{
+ "master": "standing upright, relaxed, arms by his sides, front three-quarter view, empty hands.",
+ "shots": [
+  {"id": "hook", "pose": "standing upright facing the camera in a slight three-quarter view, fists by his sides, powerful stance, low camera angle.", "glow": "quadriceps (front thigh muscles) and glutes", "variants": 2},
+  {"id": "backsquat_a", "pose": "barbell back squat, TOP position: standing tall with a loaded barbell resting on his upper back, hands gripping the bar wide, feet shoulder width, side three-quarter view.", "photo": "barbell_squat.jpg", "variants": 2},
+  {"id": "backsquat_b", "pose": "barbell back squat, BOTTOM position: deep squat with thighs parallel to the floor, chest up, loaded barbell on his upper back, heels flat, same side three-quarter view.", "photo": "barbell_squat.jpg", "variants": 2},
+  {"id": "goblet_a", "pose": "goblet squat, TOP position: standing tall holding one heavy black dumbbell vertically against his chest with both hands, feet slightly wider than shoulders, front three-quarter view.", "photo": "goblet_squat.jpg", "variants": 2},
+  {"id": "goblet_b", "pose": "goblet squat, BOTTOM position: deep squat, elbows inside the knees, holding one black dumbbell against his chest, torso upright, same front three-quarter view.", "photo": "goblet_squat.jpg", "variants": 2},
+  {"id": "bulgarian_a", "pose": "bulgarian split squat, TOP position: rear foot resting on a black flat bench behind him, front leg almost straight, a black dumbbell in each hand at his sides, side view.", "photo": "bulgarian_split_squat.jpg", "variants": 2},
+  {"id": "bulgarian_b", "pose": "bulgarian split squat, BOTTOM position: rear foot on a black flat bench behind him, front thigh parallel to the floor, rear knee close to the floor, a black dumbbell in each hand, side view.", "photo": "bulgarian_split_squat.jpg", "variants": 2}
+ ]
+}

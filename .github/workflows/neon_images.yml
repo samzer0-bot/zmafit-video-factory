@@ -1,0 +1,40 @@
+name: Neon 3D — images (sample)
+
+# Draws the grey 3D mannequin images for the neon template with Cloudflare (free tier).
+# Runs on every push that changes neon/plan.json, or by hand. Publishes nothing to YouTube.
+on:
+  push:
+    paths: ["neon/plan.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: neon-images
+  cancel-in-progress: false
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pillow
+      - name: Draw images
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python scripts/neon_gen.py neon/plan.json neon_out
+      - name: Publish for review (prerelease, not picked up by the posting scenarios)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls neon_out/*.png >/dev/null 2>&1 || exit 0
+          gh release view neon-images >/dev/null 2>&1 || gh release create neon-images --prerelease --title "Neon 3D images" --notes "review only"
+          gh release upload neon-images neon_out/*.png --clobber
