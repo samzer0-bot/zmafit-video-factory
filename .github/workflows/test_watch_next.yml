@@ -10,36 +10,36 @@ permissions:
   contents: write
 
 jobs:
-  render:
+  probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        lang: [ar, en]
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
-      - run: pip install -q pillow numpy edge-tts gTTS
-      - name: إنتاج شورت تجريبي
-        env:
-          VIDEO_LANG: ${{ matrix.lang }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          LEAD_MAGNET_URL_AR: ${{ vars.LEAD_MAGNET_URL_AR }}
-          LEAD_MAGNET_URL_EN: ${{ vars.LEAD_MAGNET_URL_EN }}
-          YT_PRIVACY: private
+      - name: فحص بحث zmafit.com من خوادم GitHub
         run: |
-          python scripts/anatomy_main.py --format shorts 2>&1 | tee out_log.txt
-          cp out_log.txt out/run_log.txt
-          cp assets/anatomy/channel_videos.json out/channel_videos.json
-      - name: نشر النتيجة كإصدار تجريبي
+          python3 - <<'PY' 2>&1 | tee probe.txt
+          import urllib.request, urllib.error
+          UAS = {"factory": "Mozilla/5.0 (video-factory)",
+                 "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+                 "none": None}
+          URLS = ["https://zmafit.com/wp-json/wp/v2/search?search=glute&subtype=post&per_page=8&_fields=title,url",
+                  "https://zmafit.com/wp-json/wp/v2/search?search=glute&subtype=post&per_page=8",
+                  "https://zmafit.com/?rest_route=/wp/v2/search&search=glute&subtype=post&per_page=8",
+                  "https://zermixmusclearabia.com/wp-json/wp/v2/search?search=glute&subtype=post&per_page=8&_fields=title,url"]
+          for u in URLS:
+              for name, ua in UAS.items():
+                  h = {"User-Agent": ua} if ua else {}
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=20) as r:
+                          b = r.read()[:300]
+                          print(r.status, name, r.headers.get("content-type"), r.headers.get("server"), u[:70], "|", b[:200])
+                  except urllib.error.HTTPError as e:
+                      print("HTTP", e.code, name, e.headers.get("server"), u[:70], "|", e.read()[:200])
+                  except Exception as e:
+                      print("ERR", name, u[:70], e)
+          PY
+      - name: نشر النتيجة
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          B=$(basename $(ls out/*.mp4 | head -1) .mp4)
-          TAG="test-watchnext-${{ matrix.lang }}-$(date -u +%Y%m%d-%H%M%S)"
-          cp "out/$B.json" out/meta.json
-          gh release create "$TAG" "out/$B.mp4" "out/$B.jpg" out/meta.json out/run_log.txt out/channel_videos.json \
-            --prerelease --target watch-next-links --title "TEST watch-next ${{ matrix.lang }}" --notes "اختبار مؤقت"
+          gh release create "test-probe-$(date -u +%Y%m%d-%H%M%S)" probe.txt -R ${{ github.repository }} \
+            --prerelease --target watch-next-links --title "TEST probe" --notes "اختبار مؤقت"
