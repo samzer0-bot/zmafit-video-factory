@@ -1,0 +1,45 @@
+name: اختبار مؤقت — إحالة لفيديو آخر (بدون نشر)
+
+# يعمل فقط عند الدفع لفرع الاختبار. لا يرسل إلى Make ولا يحفظ السجل. يُحذف بعد الاختبار.
+on:
+  push:
+    branches: [watch-next-links]
+    paths: [".github/workflows/test_watch_next.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [ar, en]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pillow numpy edge-tts gTTS
+      - name: إنتاج شورت تجريبي
+        env:
+          VIDEO_LANG: ${{ matrix.lang }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LEAD_MAGNET_URL_AR: ${{ vars.LEAD_MAGNET_URL_AR }}
+          LEAD_MAGNET_URL_EN: ${{ vars.LEAD_MAGNET_URL_EN }}
+          YT_PRIVACY: private
+        run: |
+          python scripts/anatomy_main.py --format shorts 2>&1 | tee out_log.txt
+          cp out_log.txt out/run_log.txt
+          cp assets/anatomy/channel_videos.json out/channel_videos.json
+      - name: نشر النتيجة كإصدار تجريبي
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          B=$(basename $(ls out/*.mp4 | head -1) .mp4)
+          TAG="test-watchnext-${{ matrix.lang }}-$(date -u +%Y%m%d-%H%M%S)"
+          cp "out/$B.json" out/meta.json
+          gh release create "$TAG" "out/$B.mp4" "out/$B.jpg" out/meta.json out/run_log.txt out/channel_videos.json \
+            --prerelease --target watch-next-links --title "TEST watch-next ${{ matrix.lang }}" --notes "اختبار مؤقت"
