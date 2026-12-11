@@ -759,5 +759,30 @@
    "lunge",
    "side"
   ]
+ },
+ {
+  "date": "2026-12-11T04:36:11.506440+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "تمرين الجسم كامل في البيت: أي عضلة يشغل كل تمرين",
+  "plan_id": "ar-l09",
+  "poses": [
+   "calfraise",
+   "climber",
+   "crunch",
+   "decline",
+   "highplank",
+   "kickback",
+   "lunge",
+   "pike",
+   "pushup",
+   "pushup_down",
+   "sidelunge",
+   "skater_hop",
+   "squat",
+   "vup",
+   "wallsit"
+  ]
  }
 ]
