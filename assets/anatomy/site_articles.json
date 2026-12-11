@@ -1,0 +1,331 @@
+{
+ "_note": "مقالات التمارين فقط (بدون تغذية) — للربط من وصف الفيديو. تُحدَّث يدوياً عند نشر مقالات جديدة (11 ديسمبر 2026).",
+ "ar": [
+  {
+   "title": "تمارين الجسم كامل في 20 دقيقة بدون معدات للمشغولين",
+   "url": "https://zermixmusclearabia.com/full-body-20-minute-workout-no-equipment/"
+  },
+  {
+   "title": "تمارين لزيادة الوزن وبناء العضلات: البرنامج الأسبوعي للنحيفين",
+   "url": "https://zermixmusclearabia.com/weight-gain-muscle-building-exercises-thin/"
+  },
+  {
+   "title": "روتين إحماء من 10 دقائق قبل التمرين في البيت",
+   "url": "https://zermixmusclearabia.com/warm-up-routine-10-minutes-home-workout/"
+  },
+  {
+   "title": "الطريقة الصحيحة لتمرين السكوات: خطوة بخطوة والأخطاء الشائعة",
+   "url": "https://zermixmusclearabia.com/proper-squat-technique-step-by-step/"
+  },
+  {
+   "title": "تمارين الأرداف في البيت للنساء: 5 حركات فعالة بدون معدات",
+   "url": "https://zermixmusclearabia.com/glute-exercises-women-home-bodyweight/"
+  },
+  {
+   "title": "تمارين العقلة في البيت: التدرج من الصفر إلى أول عقلة",
+   "url": "https://zermixmusclearabia.com/pull-up-home-exercises-progression-first/"
+  },
+  {
+   "title": "تمارين تكبير الأكتاف في البيت: ثلاث حركات بوزن الجسم فقط",
+   "url": "https://zermixmusclearabia.com/shoulder-enlargement-exercises-home-bodyweight/"
+  },
+  {
+   "title": "جدول تمارين أسبوعي في البيت: برنامج كامل بدون معدات",
+   "url": "https://zermixmusclearabia.com/weekly-home-workout-schedule-no-equipment/"
+  },
+  {
+   "title": "تمرين الضغط للمبتدئين: من الحائط إلى الأداء الكامل",
+   "url": "https://zermixmusclearabia.com/push-up-beginners-progression-wall-full/"
+  },
+  {
+   "title": "تمارين الأرجل في البيت بدون أوزان: برنامج كامل للمبتدئين",
+   "url": "https://zermixmusclearabia.com/leg-exercises-home-no-weights-beginners/"
+  },
+  {
+   "title": "تمارين حماية العضلات للمبتدئين: كيف تحافظ على الكتلة أثناء الحمية",
+   "url": "https://zermixmusclearabia.com/muscle-protection-beginners-diet-exercises/"
+  },
+  {
+   "title": "تمارين الكارديو للبطن: حرق دهون الخصر بدون معدات",
+   "url": "https://zermixmusclearabia.com/cardio-belly-fat-exercises-home/"
+  },
+  {
+   "title": "تمارين حماية الكتفين: 5 حركات لمفاصل صحية بلا ألم",
+   "url": "https://zermixmusclearabia.com/shoulder-protection-exercises-no-pain/"
+  },
+  {
+   "title": "تمارين الصدر في البيت: بناء صدر قوي بدون معدات",
+   "url": "https://zermixmusclearabia.com/chest-exercises-home-no-equipment/"
+  },
+  {
+   "title": "تمارين بدون معدات: كيف تبني عضلات قوية في البيت",
+   "url": "https://zermixmusclearabia.com/bodyweight-exercises-build-muscle-home/"
+  },
+  {
+   "title": "تمارين القوة والعضلات: كم مجموعة تكفي لكل عضلة",
+   "url": "https://zermixmusclearabia.com/strength-training-sets-per-muscle-guide/"
+  },
+  {
+   "title": "تمارين تقوية الظهر في البيت: 6 حركات بدون معدات",
+   "url": "https://zermixmusclearabia.com/back-strengthening-exercises-home-no-equipment/"
+  },
+  {
+   "title": "استمرار اللياقة بعد شهر: كيف تحافظ على نتائجك",
+   "url": "https://zermixmusclearabia.com/maintain-fitness-results-after-first-month/"
+  },
+  {
+   "title": "تمارين شد البطن في البيت: 5 حركات فعالة بدون معدات",
+   "url": "https://zermixmusclearabia.com/belly-toning-exercises-home-no-equipment/"
+  },
+  {
+   "title": "تمارين القوة بعد الثلاثين: كيف تحمي جسدك من الشيخوخة",
+   "url": "https://zermixmusclearabia.com/strength-training-after-thirty-anti-aging/"
+  },
+  {
+   "title": "تمارين بناء العضلات للنساء في البيت بدون أجهزة",
+   "url": "https://zermixmusclearabia.com/women-home-muscle-building-exercises-no-equipment/"
+  },
+  {
+   "title": "تمارين شد الذراعين في البيت: 5 حركات لذراعين قوية بدون أجهزة",
+   "url": "https://zermixmusclearabia.com/arm-toning-home-exercises-no-equipment/"
+  },
+  {
+   "title": "تمارين الكارديو في البيت: حرق السعرات بدون معدات",
+   "url": "https://zermixmusclearabia.com/home-cardio-exercises-calorie-burn/"
+  },
+  {
+   "title": "تمارين القوة للنساء: كم مرة في الأسبوع وكيف تبدئين بأمان",
+   "url": "https://zermixmusclearabia.com/strength-training-women-weekly-guide/"
+  },
+  {
+   "title": "تمارين بلانك: كم دقيقة تحتاج لنتائج حقيقية",
+   "url": "https://zermixmusclearabia.com/plank-exercise-duration-real-results/"
+  },
+  {
+   "title": "تمارين الاستطالة لبناء العضلات: 6 تقنيات يومية",
+   "url": "https://zermixmusclearabia.com/stretching-exercises-muscle-building-daily/"
+  },
+  {
+   "title": "تمارين المرونة واللياقة في البيت: برنامج كامل",
+   "url": "https://zermixmusclearabia.com/flexibility-mobility-home-program/"
+  },
+  {
+   "title": "كيف تحافظ على الدافع للتمرين: 7 عادات لا تتوقف",
+   "url": "https://zermixmusclearabia.com/maintain-workout-motivation-habits/"
+  },
+  {
+   "title": "بناء العضلات للمبتدئين: دليل شامل خطوة بخطوة",
+   "url": "https://zermixmusclearabia.com/muscle-building-beginners-complete-guide/"
+  },
+  {
+   "title": "بناء العضلات للمبتدئين: 5 أخطاء تدمّر تقدمك",
+   "url": "https://zermixmusclearabia.com/beginner-muscle-building-common-mistakes/"
+  },
+  {
+   "title": "تمارين بناء العضلات للمبتدئين في البيت بدون أجهزة",
+   "url": "https://zermixmusclearabia.com/muscle-building-beginner-home-exercises/"
+  },
+  {
+   "title": "تضخيم العضلات للمبتدئين: البرنامج الصحيح في 12 أسبوع",
+   "url": "https://zermixmusclearabia.com/muscle-building-beginners-12-week-program/"
+  },
+  {
+   "title": "تمارين حرق دهون البطن في البيت بدون معدات",
+   "url": "https://zermixmusclearabia.com/belly-fat-workout-home-no-equipment/"
+  }
+ ],
+ "en": [
+  {
+   "title": "Build a bigger chest at home: 5 push-up progressions",
+   "url": "https://zmafit.com/build-bigger-chest-at-home-push-up-progressions/"
+  },
+  {
+   "title": "Dumbbell exercises for beginners: 5 moves, one pair, real results",
+   "url": "https://zmafit.com/dumbbell-exercises-beginners-at-home/"
+  },
+  {
+   "title": "Why am I not building muscle: 4 real blocks and fixes",
+   "url": "https://zmafit.com/why-am-i-not-building-muscle/"
+  },
+  {
+   "title": "Core exercises for lower back pain: 3 gentle moves",
+   "url": "https://zmafit.com/core-exercises-lower-back-pain/"
+  },
+  {
+   "title": "Improve Grip Strength: 3 Home Exercises That Work",
+   "url": "https://zmafit.com/how-to-improve-grip-strength-home/"
+  },
+  {
+   "title": "Pull-up Progression at Home: From Zero to One Rep",
+   "url": "https://zmafit.com/pull-up-progression-at-home/"
+  },
+  {
+   "title": "Build Bigger Arms Without Weights: Bodyweight Progressions",
+   "url": "https://zmafit.com/how-to-get-bigger-arms-without-weights/"
+  },
+  {
+   "title": "Bodyweight Leg Workout at Home: 4 Progressions",
+   "url": "https://zmafit.com/bodyweight-leg-workout-home/"
+  },
+  {
+   "title": "How to Get Abs at Home: Fat Loss Plus Core Work",
+   "url": "https://zmafit.com/how-to-get-abs-at-home/"
+  },
+  {
+   "title": "Build Muscle After 50: Safe Strength Plan",
+   "url": "https://zmafit.com/how-to-build-muscle-after-50/"
+  },
+  {
+   "title": "Push-Up Progression for Beginners: 5 Levels to Master",
+   "url": "https://zmafit.com/push-up-progression-for-beginners/"
+  },
+  {
+   "title": "How to Lose Belly Fat for Men: Why Spot Reduction Fails",
+   "url": "https://zmafit.com/how-to-lose-belly-fat-men/"
+  },
+  {
+   "title": "Resilience Through Movement: Build Strength at Home",
+   "url": "https://zmafit.com/build-resilience-strength-home-workout/"
+  },
+  {
+   "title": "Stair Climbing at Home: Build Strength and Bone Health",
+   "url": "https://zmafit.com/stair-climbing-home-strength-bone-health/"
+  },
+  {
+   "title": "Bodyweight Calisthenics: Full-Body Strength Without Equipment",
+   "url": "https://zmafit.com/bodyweight-calisthenics-full-body-strength/"
+  },
+  {
+   "title": "10-Minute Core Workout: Build Strength at Home",
+   "url": "https://zmafit.com/10-minute-core-workout-home-strength/"
+  },
+  {
+   "title": "Stop These Fitness Mistakes Men Make in Their 20s and 30s",
+   "url": "https://zmafit.com/fitness-mistakes-men-20s-30s/"
+  },
+  {
+   "title": "Strength Training for Men Over 40 That Actually Works",
+   "url": "https://zmafit.com/strength-training-program-men-over-40/"
+  },
+  {
+   "title": "Best Workouts for Women Over 40: Build Strength",
+   "url": "https://zmafit.com/best-workouts-women-over-40-strength-mobility/"
+  },
+  {
+   "title": "Strength Training for Women: Stop Fearing the Bulk",
+   "url": "https://zmafit.com/strength-training-women-debunk-bulk-myth/"
+  },
+  {
+   "title": "Post Workout Recovery Strategies That Actually Work",
+   "url": "https://zmafit.com/post-workout-recovery-strategies-that-work/"
+  },
+  {
+   "title": "Home Workout Mistakes That Slow Your Progress",
+   "url": "https://zmafit.com/home-workout-mistakes-slow-progress/"
+  },
+  {
+   "title": "Bodyweight Core Workout: Build Functional Strength",
+   "url": "https://zmafit.com/bodyweight-core-workout-anywhere/"
+  },
+  {
+   "title": "Resistance Band Exercises for Total-Body Strength",
+   "url": "https://zmafit.com/resistance-band-exercises-full-body-workout/"
+  },
+  {
+   "title": "No Equipment Home Workout for Beginners in 20 Minutes",
+   "url": "https://zmafit.com/no-equipment-home-workout-for-beginners-20-minutes/"
+  },
+  {
+   "title": "Bodyweight Training vs Weightlifting: The Strength Limits",
+   "url": "https://zmafit.com/bodyweight-training-vs-weightlifting-strength/"
+  },
+  {
+   "title": "Best Compound Exercises for Total-Body Strength",
+   "url": "https://zmafit.com/best-compound-exercises-building-total-body-strength/"
+  },
+  {
+   "title": "How Long Does It Take to Build Muscle: A Timeline by Experience",
+   "url": "https://zmafit.com/how-long-does-it-take-to-build-muscle/"
+  },
+  {
+   "title": "Progressive Overload Explained: How to Get Stronger",
+   "url": "https://zmafit.com/progressive-overload-explained-how-to-get-stronger-2-2/"
+  },
+  {
+   "title": "How to Build Muscle Without a Gym: Progressive Guide",
+   "url": "https://zmafit.com/how-to-build-muscle-without-gym/"
+  },
+  {
+   "title": "Best Exercises for Fat Loss You Can Do Anywhere",
+   "url": "https://zmafit.com/best-exercises-fat-loss-home-gym/"
+  },
+  {
+   "title": "Functional Fitness Exercises for Real-Life Strength",
+   "url": "https://zmafit.com/functional-fitness-exercises-everyday-strength/"
+  },
+  {
+   "title": "Low-Impact Exercise for Joint Health: A Guide",
+   "url": "https://zmafit.com/low-impact-exercise-joint-health-guide/"
+  },
+  {
+   "title": "How to Warm Up Before a Workout in 10 Minutes",
+   "url": "https://zmafit.com/how-to-warm-up-before-workout/"
+  },
+  {
+   "title": "Stop Common Gym Mistakes Beginners Make Today",
+   "url": "https://zmafit.com/gym-mistakes-beginners-make/"
+  },
+  {
+   "title": "How Often Should You Work Out Each Week",
+   "url": "https://zmafit.com/how-often-should-you-work-out-per-week/"
+  },
+  {
+   "title": "HIIT Training Benefits: What the Science Really Shows",
+   "url": "https://zmafit.com/hiit-training-benefits-risks-how-to-start/"
+  },
+  {
+   "title": "Top 10 Exercises to Build Muscle Fast at Home",
+   "url": "https://zmafit.com/top-10-exercises-to-build-muscle-fast-at-home/"
+  },
+  {
+   "title": "4 Week Home Workout Plan (No Equipment Needed) – Build Muscle & Burn Fat at Home",
+   "url": "https://zmafit.com/4-week-home-workout-plan-no-equipment/"
+  },
+  {
+   "title": "ABS Workout: The Ultimate Guide to Building Strong, Visible Abdominal Muscles",
+   "url": "https://zmafit.com/abs-workout-complete-guide-to-build-six-pack/"
+  },
+  {
+   "title": "Bodyweight Power – The Complete Guide to Training Without Equipment",
+   "url": "https://zmafit.com/bodyweight-power-guide/"
+  },
+  {
+   "title": "15-Minute Strength Training: What Changes in 3 Weeks",
+   "url": "https://zmafit.com/strength-training/"
+  },
+  {
+   "title": "Morning Workout Routine to Boost Energy and Focus",
+   "url": "https://zmafit.com/morning-workout-routine-to-boost-energy-and-focus/"
+  },
+  {
+   "title": "Mobility Made Easy: Office Workers’ Joint Health Plan",
+   "url": "https://zmafit.com/mobility-and-joint-health-exercises-for-office-workers/"
+  },
+  {
+   "title": "Fit in 10: Quick Daily Workouts for Busy Lives",
+   "url": "https://zmafit.com/10-minute-daily-exercise-routines/"
+  },
+  {
+   "title": "Muscle Growth Made Simple: Strength Training Anatomy",
+   "url": "https://zmafit.com/strength-training-anatomy/"
+  },
+  {
+   "title": "What is Calisthenics? Your Ultimate Guide to Bodyweight Training",
+   "url": "https://zmafit.com/what-is-calisthenics-your-ultimate-guide-to-bodyweight-training/"
+  },
+  {
+   "title": "Bodybuilding for Beginners: The Complete Guide",
+   "url": "https://zmafit.com/bodybuilding/"
+  }
+ ]
+}
