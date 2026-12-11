@@ -784,5 +784,18 @@
    "vup",
    "wallsit"
   ]
+ },
+ {
+  "date": "2026-12-11T09:26:42.388848+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "myth",
+  "topic": "خرافة: لا يمكن بناء الذراع بدون أوزان",
+  "plan_id": "ar-s19",
+  "poses": [
+   "back",
+   "biceps",
+   "pushup"
+  ]
  }
 ]
