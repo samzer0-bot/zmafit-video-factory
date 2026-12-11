@@ -3,11 +3,11 @@
 - candidates(lang): فيديوهات طويلة منشورة (عامة) من نفس القناة، ليقترح Gemini واحداً منها في نهاية الفيديو.
   المصدر: خلاصة RSS المجانية لكل قناة + ذاكرة دائمة في assets/anatomy/channel_videos.json (تكبر مع الوقت).
   كل فيديو يُفحص عبر oEmbed قبل اقتراحه، فلا نحيل أبداً إلى فيديو خاص أو محذوف.
-- find_article(site, keywords): مقال الموقع المطابق للتمرين (بحث ووردبريس المفتوح)، وإلا None.
+- find_article(lang, keywords): مقال الموقع المطابق للتمرين من فهرس assets/anatomy/site_articles.json، وإلا None.
 
 كل شيء هنا اختياري: أي خطأ شبكة يُرجع قائمة فارغة/None ولا يوقف إنتاج الفيديو.
 """
-import json, re, urllib.parse, urllib.request, urllib.error
+import json, re, urllib.request, urllib.error
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
@@ -100,29 +100,59 @@ def candidates(lang, limit=12, exclude=()):
     return out
 
 
+ARTICLES = config.ASSETS / "anatomy" / "site_articles.json"
+# كلمات عامة لا تحدد موضوعاً (لا نطابق عليها)
+GENERIC = set("""home workout workouts exercise exercises muscle muscles training train guide bodyweight build building best
+without with equipment the and for how your you from into full body complete plan program beginner beginners strength
+strong stronger fast real moves move progression progressions mistake myth these this that their what which why really
+actually more most than are does its it's get bigger big gain growth size tone toning burn fat loss vs versus
+تمارين تمرين لتمرين التمرين البيت بيت في بدون معدات اجهزه عضلات العضلات عضله بناء الجسم كامل برنامج مبتدئين للمبتدئين
+حركات حركه قوي قويه صحيحه طريقه دليل اخطاء خطا خرافات خرافه وزن بوزن تضخيم تكبير شد تقويه حرق ام مقابل او هل افضل""".split())
+
+
+def _norm(t):
+    t = t.lower()
+    t = re.sub("[أإآ]", "ا", t); t = t.replace("ة", "ه").replace("ى", "ي")
+    t = re.sub("[\u064b-\u0652\u0640]", "", t)          # التشكيل والتطويل
+    return t
+
+
 def _tokens(s):
-    return [t for t in re.split(r"[\s\-_:،,./؟?!()«»\"']+", s.lower()) if len(t) >= 3]
+    out = []
+    for t in re.split(r"[\s\-_:،,./؟?!()«»\"'–&]+", _norm(s)):
+        for pre in ("لل", "ال", "بال", "وال"):
+            if t.startswith(pre) and len(t) - len(pre) >= 3: t = t[len(pre):]; break
+        if re.fullmatch(r"[a-z]+[^s]s", t) and len(t) >= 4: t = t[:-1]   # glutes ← glute, legs ← leg
+        if len(t) >= 3: out.append(t)
+    return out
 
 
-def find_article(site, keywords):
-    """أنسب مقال في الموقع لكلمات البحث (عنوانه يحتوي إحدى الكلمات)، وإلا None."""
+SUFFIXES = {"s", "es", "ing", "ed", "er", "ers", "ين", "ان", "ات", "ه", "ي", "يه"}
+
+
+def _same(a, b):
+    """نفس الكلمة أو صيغة منها (ذراع/ذراعين، squat/squats) — لا مجرد بداية مشتركة (plan ≠ plank)."""
+    if a == b: return True
+    s, l = sorted((a, b), key=len)
+    return len(s) >= 3 and l.startswith(s) and l[len(s):] in SUFFIXES
+
+
+def find_article(lang, keywords):
+    """أنسب مقال تمارين في موقع القناة لكلمات Gemini (أهمها أولاً) — من فهرس محلي، لأن الموقعين يحجبان خوادم GitHub.
+    يُرجع None إن لم تطابق أي كلمة محددة (ليست عامة) عنوانَ مقال."""
+    try: arts = json.loads(ARTICLES.read_text(encoding="utf-8")).get(lang, [])
+    except Exception: return None
+    kws = [k for k in (keywords or []) if isinstance(k, str) and k.strip()][:4]
+    weighted = []                                            # (كلمة، وزن): الكلمة الأولى أهم
+    for i, k in enumerate(kws):
+        for t in _tokens(k):
+            if t not in GENERIC and t not in [w for w, _ in weighted]: weighted.append((t, len(kws) - i))
+    if not weighted: return None
     best, best_score = None, 0
-    seen = set()
-    for kw in [k for k in (keywords or []) if isinstance(k, str) and k.strip()][:3]:
-        q = urllib.parse.urlencode({"search": kw.strip(), "subtype": "post", "per_page": 8, "_fields": "title,url"})
-        try:
-            with _open(f"https://{site}/wp-json/wp/v2/search?{q}") as r:
-                items = json.loads(r.read().decode("utf-8"))
-        except Exception as e:
-            print(f"  ! بحث الموقع «{kw}» فشل: {e}"); continue
-        for rank, it in enumerate(items):
-            url, title = it.get("url", ""), str(it.get("title", ""))
-            if not url or url in seen: continue
-            seen.add(url)
-            tl = title.lower()
-            score = sum(1 for k in keywords if any(t in tl for t in _tokens(k)))
-            score = score * 10 - rank                 # تطابق العنوان أولاً، ثم ترتيب ووردبريس
-            if score > best_score: best, best_score = {"url": url, "title": title}, score
+    for a in arts:                                           # الترتيب: الأحدث أولاً، فالتعادل للأحدث
+        tt = set(_tokens(a.get("title", ""))) | set(_tokens(a.get("url", "").rsplit("/", 2)[-2]))
+        score = sum(w for t, w in weighted if any(_same(t, x) for x in tt))
+        if score > best_score: best, best_score = a, score
     return best
 
 

@@ -255,7 +255,7 @@ def build_description(c, fmt, nv):
         parts.append(f"▶️ {'Watch next' if EN else 'شاهد أيضاً'}: {nv['title']}\nhttps://youtu.be/{nv['id']}")
     if body: parts.append(body)
     art = None
-    try: art = CL.find_article(config.SITE, c.get("site_keywords") or [c.get("topic", "")])
+    try: art = CL.find_article(LANG, c.get("site_keywords") or [c.get("topic", "")])
     except Exception as e: print(f"  ! بحث المقال فشل: {e}")
     print("  مقال الموقع:", art["url"] if art else f"لا يوجد مطابق — الصفحة الرئيسية {config.SITE}")
     if art:
@@ -266,7 +266,7 @@ def build_description(c, fmt, nv):
                      "\n" + CL.with_utm(f"https://{config.SITE}/", fmt))
     lead = config.LEAD_MAGNET_URL
     if lead:
-        parts.append(("🎁 FREE 30-day home workout plan:" if EN else "🎁 هدية مجانية: جدول تمارين 30 يوم:") + "\n" + lead)
+        parts.append(("🎁 Free gift for you:" if EN else "🎁 هدية مجانية لك:") + "\n" + lead)
     return "\n\n".join(parts), art
 
 
