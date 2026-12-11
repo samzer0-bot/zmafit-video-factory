@@ -197,8 +197,8 @@
  },
  "barbell_row": {
   "name": "Bent-over Barbell Row",
-  "fails": 1,
-  "last": "2026-12-03T19:48:49.971715+00:00",
+  "fails": 2,
+  "last": "2026-12-11T20:14:14.724319+00:00",
   "status": "rejected"
  },
  "db_row": {
@@ -419,8 +419,8 @@
  },
  "db_front_raise": {
   "name": "Dumbbell Front Raise",
-  "fails": 1,
-  "last": "2026-12-10T19:04:12.981820+00:00",
+  "fails": 2,
+  "last": "2026-12-11T20:11:24.154158+00:00",
   "status": "rejected"
  }
 }
