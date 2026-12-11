@@ -797,5 +797,18 @@
    "biceps",
    "pushup"
   ]
+ },
+ {
+  "date": "2026-12-11T11:05:29.314102+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "myth",
+  "topic": "Six-pack anatomy myths (one muscle or six?)",
+  "plan_id": "en-s19",
+  "poses": [
+   "crunch",
+   "front",
+   "vup"
+  ]
  }
 ]
