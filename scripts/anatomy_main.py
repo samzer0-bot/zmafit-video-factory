@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config, ai, render                     # noqa: E402
 import anatomy_video as AV                     # noqa: E402
+import channel_links as CL                     # noqa: E402
 import numpy as np                             # noqa: E402
 from PIL import Image                          # noqa: E402
 
@@ -79,7 +80,7 @@ def ask_json(prompt, tokens=16384):
     raise RuntimeError("Gemini لم يُرجع JSON صالحاً")
 
 
-def gemini_content(template, fmt, hist, plan=None):
+def gemini_content(template, fmt, hist, plan=None, nexts=None):
     now = datetime.now(timezone.utc)
     mine = [h["topic"] for h in hist if h["lang"] == LANG][-40:]
     other_recent = [h["topic"] for h in hist if h["lang"] != LANG and
@@ -106,12 +107,26 @@ def gemini_content(template, fmt, hist, plan=None):
                       f"Do NOT reuse these topics of this channel: {mine}\n"
                       f"Do NOT use these topics recently covered by our other channel: {other_recent}")
     short = fmt == "shorts"
-    offer = ("outro_say must naturally invite viewers to get our book «خريطة التشريح البصري لتدريب وزن الجسم» "
-             "(the link is in the description) to see every muscle and the home exercises that build it, then to subscribe. "
-             "cta must be short, e.g. «الكتاب في الوصف»."
-             if not EN else
-             "outro_say must naturally invite viewers to get their personalized 4-week home workout plan from zmafit.com "
-             "(link in the description), then to subscribe. cta must be short, e.g. \"Plan in description\".")
+    # نهاية الفيديو: نحيل إلى فيديو آخر من القناة (لا كتاب ولا منتج) — والوصف يحمل رابطه ورابط الموقع
+    nexts = nexts or []
+    if nexts:
+        vids = "\n".join(f"- {v['id']}: {v['title']}" for v in nexts)
+        where = ("the full lesson is in our long video on our YouTube channel" if short else
+                 "the link is at the top of the description")
+        offer = ("WATCH NEXT: pick exactly ONE video from our channel below that best continues this topic "
+                 "(same muscle, exercise or body part if possible, otherwise the closest) and put its id in next_video_id:\n"
+                 f"{vids}\n"
+                 f"outro_say must naturally tell viewers to watch that video next ({where}): name its topic in a few natural words "
+                 "(do not read the title word for word), then ask them to subscribe. "
+                 "outro_label: that video's topic in max 5 words.")
+    else:
+        offer = (f"outro_say must invite viewers to subscribe for the next lesson and to read our free full guides on {config.SITE}. "
+                 "outro_label: max 5 words.")
+    offer += ("\nNever mention any book, product, price or paid plan anywhere. "
+              "description: 2-3 sentences about what this video teaches, with no links, no hashtags and no product. "
+              "site_keywords: 2-3 short search words " +
+              ("in English (e.g. \"squat\", \"leg workout\")" if EN else "in Arabic as an Arabic fitness article would write them (e.g. «سكوات», «تمارين الأرجل»)") +
+              " for the main exercise or muscle of this video, to find our matching article.")
     prompt = f"""You are the head coach and scriptwriter of a fitness YouTube channel ({config.BRAND}, {config.SITE}).
 Create ONE {'YouTube Short (25-45 seconds total narration)' if short else 'long YouTube video (6-8 minutes of narration)'} using animated anatomy drawings.
 Template: {template.upper()} — {TEMPLATE_GUIDE[template]}
@@ -127,7 +142,8 @@ Use ONLY these pose ids and ONLY the listed muscle ids for each pose. Prefer dra
 Accuracy matters: only state anatomy and training facts that are correct and widely accepted. No invented statistics or percentages.
 
 Return JSON only:
-{{"topic": "...", "title": "YouTube title, max 80 chars, curiosity + keyword", "description": "2-3 sentences + call to action",
+{{"topic": "...", "title": "YouTube title, max 80 chars, curiosity + keyword", "description": "2-3 sentences about the video, no links",
+"next_video_id": "id from the WATCH NEXT list, or empty", "site_keywords": ["2-3 search words"],
 "tags": ["8-12 tags"], "screen_title": "max 3 words", "screen_subtitle": "max 6 words",
 "thumb_hook": "1-2 huge words", "thumb_main": "2-4 words", "thumb_tag": "max 2 words",
 "hook_text": "max 7 words on screen", "hook_say": "first spoken sentence, a strong hook",
@@ -135,7 +151,7 @@ Return JSON only:
   "note": "max 7 words or empty", "say": "{'one short sentence (max 14 words)' if short else '2-4 sentences'}",
   "claim": "for myth template only", "rank": 0, "chapter": "for long template only"}}],
 "compare": {{"left_pose": "", "left_muscles": [], "left_label": "", "right_pose": "", "right_muscles": [], "right_label": "", "say": ""}},
-"outro_label": "max 5 words", "outro_say": "closing sentence with a call to subscribe/save", "cta": "max 5 words"}}"""
+"outro_label": "max 5 words", "outro_say": "closing sentence: watch-next + subscribe", "cta": "max 5 words"}}"""
     if short:
         return ask_json(prompt)
     # الفيديو الطويل على مراحل: خطة الفصول أولاً ثم مشاهد كل فصل (لتفادي قطع الرد)
@@ -226,6 +242,34 @@ def thumb_photo(c, path):
     return path
 
 
+CTA = {("ar", "shorts"): "الفيديو الكامل في القناة", ("ar", "long"): "الرابط في الوصف",
+       ("en", "shorts"): "Full video on the channel", ("en", "long"): "Link in description"}
+
+
+def build_description(c, fmt, nv):
+    """الوصف: (1) شاهد أيضاً + رابط الفيديو  (2) ملخص الفيديو  (3) المقال المطابق في الموقع أو الموقع  (4) الهدية إن وُجدت."""
+    body = re.sub(r"https?://\S+|www\.\S+", "", c.get("description", ""))
+    body = ai.clean(body)
+    parts = []
+    if nv:
+        parts.append(f"▶️ {'Watch next' if EN else 'شاهد أيضاً'}: {nv['title']}\nhttps://youtu.be/{nv['id']}")
+    if body: parts.append(body)
+    art = None
+    try: art = CL.find_article(config.SITE, c.get("site_keywords") or [c.get("topic", "")])
+    except Exception as e: print(f"  ! بحث المقال فشل: {e}")
+    print("  مقال الموقع:", art["url"] if art else f"لا يوجد مطابق — الصفحة الرئيسية {config.SITE}")
+    if art:
+        parts.append(("📖 Read the full guide on our website:" if EN else "📖 الشرح الكامل لهذا التمرين على موقعنا:") +
+                     "\n" + CL.with_utm(art["url"], fmt))
+    else:
+        parts.append(("🌐 Free workouts and guides on our website:" if EN else "🌐 مقالات وبرامج تمارين مجانية على موقعنا:") +
+                     "\n" + CL.with_utm(f"https://{config.SITE}/", fmt))
+    lead = config.LEAD_MAGNET_URL
+    if lead:
+        parts.append(("🎁 FREE 30-day home workout plan:" if EN else "🎁 هدية مجانية: جدول تمارين 30 يوم:") + "\n" + lead)
+    return "\n\n".join(parts), art
+
+
 def slug(t): return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")[:40] or "anatomy"
 
 
@@ -238,11 +282,17 @@ def main():
     template = a.template or (plan and plan.get("template")) or pick_template(fmt, hist)
     if template not in TEMPLATE_GUIDE: template = pick_template(fmt, hist)
     print(f"=== {LANG} | {fmt} | قالب: {template} | خطة: {plan['id'] if plan else 'لا (اختيار تلقائي)'} ===")
+    try: nexts = CL.candidates(LANG)
+    except Exception as e: print(f"  ! تعذّر جلب فيديوهات القناة: {e}"); nexts = []
+    print(f"  فيديوهات مقترحة للإحالة: {len(nexts)}")
     for attempt in range(3):                       # الموديل الاحتياطي يرد أحياناً بلا مشاهد: نعيد الطلب
-        c = gemini_content(template, fmt, hist, plan)
+        c = gemini_content(template, fmt, hist, plan, nexts)
         print("  الموضوع:", c.get("topic"))
         if any(isinstance(b, dict) for b in (c.get("beats") or [])): break
         print(f"  رد بلا مشاهد — محاولة جديدة ({attempt + 1}/3)"); time.sleep(20)
+    nv = CL.pick(nexts, c.get("next_video_id"), f"{c.get('outro_label', '')} {c.get('outro_say', '')}")
+    c["cta"] = (CTA[(LANG, fmt)] if nv else ("Subscribe for more" if EN else "اشترك للدرس القادم"))
+    print("  الفيديو التالي:", f"{nv['id']} — {nv['title']}" if nv else "لا يوجد")
     scenes = build_scenes(template, c)
     spec = {"format": "short" if fmt == "shorts" else "long", "lang": LANG,
             "title": ai.clean(c.get("screen_title", "")), "subtitle": ai.clean(c.get("screen_subtitle", "")),
@@ -257,23 +307,20 @@ def main():
     total = AV._dur(video)
     tp = thumb_photo(c, config.WORK / "thumb_src.jpg")
     render.thumbnail(video, c.get("thumb_main", ""), fmt, config.WORK, thumb, parts=c, photo=tp)
-    desc = ai.clean(c.get("description", ""))
-    if config.SITE not in desc:
-        desc += (f"\n\nOfficial website: https://{config.SITE}" if EN else f"\n\nموقعنا الرسمي: https://{config.SITE}")
-    lead = config.LEAD_MAGNET_URL
-    if lead and lead not in desc:
-        desc = ((f"FREE 30-day home workout plan: {lead}\n\n" if EN else f"احصل مجاناً على جدول تمارين 30 يوم في البيت: {lead}\n\n") + desc)
+    desc, art = build_description(c, fmt, nv)
     if plan and plan.get("title"): c["title"] = plan["title"]
     title = ai.clean(c.get("title", ""))[:90]
     if fmt == "shorts": title = title[:85] + " #shorts"
     meta = {"title": title, "description": desc, "tags": c.get("tags", [])[:15], "format": fmt, "topic": c.get("topic", ""),
             "duration": round(total, 2), "video": video.name, "thumbnail": thumb.name,
             "created_at": datetime.now(timezone.utc).isoformat(), "categoryId": config.YT_CATEGORY,
-            "privacyStatus": config.YT_PRIVACY, "lead_magnet_url": lead, "style": f"anatomy-{template}"}
+            "privacyStatus": config.YT_PRIVACY, "lead_magnet_url": config.LEAD_MAGNET_URL, "style": f"anatomy-{template}",
+            "next_video_id": nv["id"] if nv else "", "next_video_title": nv["title"] if nv else "",
+            "article_url": art["url"] if art else ""}
     for p in (config.OUT / f"{name}.json", config.OUT / "latest.json"):
         p.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     hist.append({"date": datetime.now(timezone.utc).isoformat(), "lang": LANG, "format": fmt, "template": template,
-                 "topic": c.get("topic", ""), "plan_id": plan["id"] if plan else "", "poses": sorted({s.get("pose") for s in scenes if s.get("pose")})})
+                 "topic": c.get("topic", ""), "title": title, "next_video_id": nv["id"] if nv else "", "plan_id": plan["id"] if plan else "", "poses": sorted({s.get("pose") for s in scenes if s.get("pose")})})
     HIST.write_text(json.dumps(hist[-300:], ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"✓ {video.name} ({total:.0f}s)")
 
