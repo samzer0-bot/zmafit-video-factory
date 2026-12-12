@@ -810,5 +810,20 @@
    "front",
    "vup"
   ]
+ },
+ {
+  "date": "2026-12-12T09:56:16.493777+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "compare",
+  "topic": "الضغط العادي مقابل البايك: صدر أم أكتاف",
+  "title": "الضغط أم البايك؟ صدر أم أكتاف #shorts",
+  "next_video_id": "0Vg3EPvM0vo",
+  "plan_id": "ar-s20",
+  "poses": [
+   "pike",
+   "pushup",
+   "pushup_down"
+  ]
  }
 ]
