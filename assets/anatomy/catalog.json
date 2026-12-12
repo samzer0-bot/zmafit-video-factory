@@ -206,5 +206,10 @@
   "desc": "Kneeling Cable Crunch: shirtless, kneeling on the floor, holding a cable rope beside his head, torso curled down toward the floor (side view)",
   "added": "2026-12-05",
   "auto": true
+ },
+ "reverse_curl": {
+  "desc": "Barbell Reverse Curl: Standing tall facing forward, holding a barbell with an overhand pronated grip, elbows tucked close to his sides, curling the bar upward to mid-chest level, both feet flat on the floor (front view)",
+  "added": "2026-12-12",
+  "auto": true
  }
 }
