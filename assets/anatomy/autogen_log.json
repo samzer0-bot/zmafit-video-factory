@@ -425,8 +425,8 @@
  },
  "deadlift_lockout": {
   "name": "Barbell Deadlift Lockout",
-  "fails": 1,
-  "last": "2026-12-12T19:00:16.199926+00:00",
+  "fails": 2,
+  "last": "2026-12-13T18:29:38.843765+00:00",
   "status": "rejected"
  },
  "reverse_curl": {
@@ -434,5 +434,11 @@
   "fails": 0,
   "last": "2026-12-12T19:00:43.809989+00:00",
   "status": "added"
+ },
+ "seated_arnold_press": {
+  "name": "Seated Arnold Press",
+  "fails": 1,
+  "last": "2026-12-13T18:32:59.077336+00:00",
+  "status": "rejected"
  }
 }
