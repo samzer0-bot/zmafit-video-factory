@@ -839,5 +839,28 @@
    "back",
    "kickback"
   ]
+ },
+ {
+  "date": "2026-12-13T03:10:51.590703+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "الدليل التشريحي الكامل لتضخيم الذراع: البايسبس والترايسبس والساعد",
+  "title": "تشريح تضخيم الذراع كاملاً: كيف تبني الباي والتراي والساعد بذكاء؟",
+  "next_video_id": "yMcFbRP6fso",
+  "plan_id": "",
+  "poses": [
+   "back",
+   "barbell_curl",
+   "bench_dip",
+   "bicep_curl",
+   "biceps",
+   "cable_pushdown",
+   "front",
+   "overhead_triceps",
+   "reverse_curl",
+   "side",
+   "skull_crusher"
+  ]
  }
 ]
