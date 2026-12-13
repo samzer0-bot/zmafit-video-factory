@@ -876,5 +876,19 @@
    "front",
    "sumo"
   ]
+ },
+ {
+  "date": "2026-12-13T09:18:25.628134+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "compare",
+  "topic": "Push-up vs decline push-up",
+  "title": "Push-Up vs Decline Push-Up: Upper Chest Secret #shorts",
+  "next_video_id": "B8SqhoYdrSE",
+  "plan_id": "en-s21",
+  "poses": [
+   "decline",
+   "pushup"
+  ]
  }
 ]
