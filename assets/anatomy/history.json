@@ -890,5 +890,29 @@
    "decline",
    "pushup"
   ]
+ },
+ {
+  "date": "2026-12-14T06:36:23.512916+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "Single-Leg Bodyweight Mastery: Build Symmetry, Strength and Balance Without Weights",
+  "title": "Single-Leg Bodyweight Masterclass: Build Symmetry Without Weights",
+  "next_video_id": "QXdYoeXRhUU",
+  "plan_id": "",
+  "poses": [
+   "back",
+   "calfraise",
+   "curtsy_lunge",
+   "front",
+   "high_knee_hold",
+   "highplank",
+   "kickback",
+   "lunge",
+   "sidelunge",
+   "skater_hop",
+   "standing_side_crunch",
+   "stepup"
+  ]
  }
 ]
