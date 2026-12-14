@@ -914,5 +914,19 @@
    "standing_side_crunch",
    "stepup"
   ]
+ },
+ {
+  "date": "2026-12-14T08:10:12.188939+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "rank",
+  "topic": "ترتيب العضلات في تمرين القفز (جامبينغ جاك)",
+  "title": "القفز يشغل عضلات أكثر مما تظن #shorts",
+  "next_video_id": "D8LMb6THwnA",
+  "plan_id": "ar-s22",
+  "poses": [
+   "front",
+   "jacks"
+  ]
  }
 ]
