@@ -440,5 +440,17 @@
   "fails": 1,
   "last": "2026-12-13T18:32:59.077336+00:00",
   "status": "rejected"
+ },
+ "barbell_front_squat": {
+  "name": "Barbell Front Squat",
+  "fails": 1,
+  "last": "2026-12-14T20:07:30.959584+00:00",
+  "status": "rejected"
+ },
+ "db_tricep_kickback": {
+  "name": "Dumbbell Triceps Kickback",
+  "fails": 1,
+  "last": "2026-12-14T20:11:43.293121+00:00",
+  "status": "rejected"
  }
 }
