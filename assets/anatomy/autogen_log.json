@@ -407,8 +407,8 @@
  },
  "dumbbell_lateral_rai": {
   "name": "Dumbbell Lateral Raise",
-  "fails": 1,
-  "last": "2026-12-08T15:00:40.933964+00:00",
+  "fails": 2,
+  "last": "2026-12-15T23:56:48.602762+00:00",
   "status": "rejected"
  },
  "barbell_bent_over_ro": {
@@ -451,6 +451,12 @@
   "name": "Dumbbell Triceps Kickback",
   "fails": 1,
   "last": "2026-12-14T20:11:43.293121+00:00",
+  "status": "rejected"
+ },
+ "barbell_bicep_curl": {
+  "name": "Barbell Bicep Curl",
+  "fails": 1,
+  "last": "2026-12-15T23:55:20.812692+00:00",
   "status": "rejected"
  }
 }
