@@ -444,8 +444,8 @@
  "barbell_front_squat": {
   "name": "Barbell Front Squat",
   "fails": 1,
-  "last": "2026-12-14T20:07:30.959584+00:00",
-  "status": "rejected"
+  "last": "2026-12-16T15:27:13.593367+00:00",
+  "status": "added"
  },
  "db_tricep_kickback": {
   "name": "Dumbbell Triceps Kickback",
@@ -457,6 +457,12 @@
   "name": "Barbell Bicep Curl",
   "fails": 1,
   "last": "2026-12-15T23:55:20.812692+00:00",
+  "status": "rejected"
+ },
+ "arnold_press": {
+  "name": "Dumbbell Arnold Press",
+  "fails": 1,
+  "last": "2026-12-16T15:13:38.218798+00:00",
   "status": "rejected"
  }
 }

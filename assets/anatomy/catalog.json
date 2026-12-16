@@ -211,5 +211,10 @@
   "desc": "Barbell Reverse Curl: Standing tall facing forward, holding a barbell with an overhand pronated grip, elbows tucked close to his sides, curling the bar upward to mid-chest level, both feet flat on the floor (front view)",
   "added": "2026-12-12",
   "auto": true
+ },
+ "barbell_front_squat": {
+  "desc": "Barbell Front Squat: deep squat position facing forward, loaded barbell resting across the front of his shoulders with elbows pointing high, thighs parallel to the floor, feet flat on the floor (front view)",
+  "added": "2026-12-16",
+  "auto": true
  }
 }
