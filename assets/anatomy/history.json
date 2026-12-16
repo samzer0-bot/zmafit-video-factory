@@ -973,5 +973,23 @@
    "front",
    "pike"
   ]
+ },
+ {
+  "date": "2026-12-16T05:21:23.153738+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "تمرين الضغط العسكري مقابل الدامبل جالس للأكتاف",
+  "title": "الضغط العسكري أم الدامبل جالس: أيهما يبني الأكتاف أسرع؟",
+  "next_video_id": "0Vg3EPvM0vo",
+  "plan_id": "",
+  "poses": [
+   "front",
+   "overhead_press",
+   "pike",
+   "seated_db_press",
+   "shoulder_press",
+   "side"
+  ]
  }
 ]
