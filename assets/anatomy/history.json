@@ -1019,5 +1019,29 @@
    "highplank",
    "pushup3q"
   ]
+ },
+ {
+  "date": "2026-12-16T23:14:32.201789+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "The Science of Bodyweight Hypertrophy: How to Build Muscle at Home",
+  "title": "How to Build Real Muscle at Home (The Calisthenics Anatomy Guide)",
+  "next_video_id": "M4Fyhr8h_jw",
+  "plan_id": "",
+  "poses": [
+   "curtsy_lunge",
+   "decline",
+   "highplank",
+   "pike",
+   "pushup",
+   "pushup_down",
+   "sidelunge",
+   "skater_hop",
+   "squat",
+   "stepup",
+   "vup",
+   "wallsit"
+  ]
  }
 ]
