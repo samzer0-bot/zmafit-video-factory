@@ -991,5 +991,19 @@
    "shoulder_press",
    "side"
   ]
+ },
+ {
+  "date": "2026-12-16T08:51:40.367213+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "compare",
+  "topic": "الجلوس على الحائط مقابل السكوات: الثبات أم الحركة",
+  "title": "الثبات أم الحركة؟ الحائط ضد السكوات #shorts",
+  "next_video_id": "VbDqIgdqdDE",
+  "plan_id": "ar-s24",
+  "poses": [
+   "squat",
+   "wallsit"
+  ]
  }
 ]
