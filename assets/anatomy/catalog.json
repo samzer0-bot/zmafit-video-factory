@@ -216,5 +216,10 @@
   "desc": "Barbell Front Squat: deep squat position facing forward, loaded barbell resting across the front of his shoulders with elbows pointing high, thighs parallel to the floor, feet flat on the floor (front view)",
   "added": "2026-12-16",
   "auto": true
+ },
+ "farmers_walk": {
+  "desc": "Farmer's Carry: shirtless man standing tall facing forward with feet shoulder-width apart, holding a heavy dumbbell in each hand straight down at his sides with arms extended and palms facing inward, feet flat on the floor (front view)",
+  "added": "2026-12-17",
+  "auto": true
  }
 }

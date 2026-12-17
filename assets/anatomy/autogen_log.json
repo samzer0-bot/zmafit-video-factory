@@ -461,8 +461,14 @@
  },
  "arnold_press": {
   "name": "Dumbbell Arnold Press",
-  "fails": 1,
-  "last": "2026-12-16T15:13:38.218798+00:00",
+  "fails": 2,
+  "last": "2026-12-17T10:37:14.642709+00:00",
   "status": "rejected"
+ },
+ "farmers_walk": {
+  "name": "Farmer's Carry",
+  "fails": 0,
+  "last": "2026-12-17T10:39:28.581686+00:00",
+  "status": "added"
  }
 }
