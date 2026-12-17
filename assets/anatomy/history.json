@@ -1057,5 +1057,33 @@
    "front",
    "sidelunge"
   ]
+ },
+ {
+  "date": "2026-12-17T01:08:12.450046+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "The Calisthenics Tension Blueprint: How Body Angles Shift Muscle Activation",
+  "title": "How Changing Your Body Angle Rewires Muscle Growth at Home",
+  "next_video_id": "M4Fyhr8h_jw",
+  "plan_id": "",
+  "poses": [
+   "calfraise",
+   "climber",
+   "crunch",
+   "curtsy_lunge",
+   "decline",
+   "highplank",
+   "pike",
+   "pushup",
+   "pushup3q",
+   "pushup_down",
+   "sidelunge",
+   "skater_hop",
+   "squat",
+   "sumo",
+   "vup",
+   "wallsit"
+  ]
  }
 ]
