@@ -1116,5 +1116,20 @@
    "overhead_press",
    "side"
   ]
+ },
+ {
+  "date": "2026-12-18T00:59:39.431745+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "rank",
+  "topic": "Sumo squat: muscles ranked",
+  "title": "Sumo Squat: What It Really Works, Ranked #shorts",
+  "next_video_id": "kZ88w8sc9DI",
+  "plan_id": "en-s26",
+  "poses": [
+   "back",
+   "front",
+   "sumo"
+  ]
  }
 ]
