@@ -1131,5 +1131,19 @@
    "front",
    "sumo"
   ]
+ },
+ {
+  "date": "2026-12-18T02:24:02.578105+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "rank",
+  "topic": "ترتيب العضلات في تمرين رفع الركبة",
+  "title": "رفع الركبة: تمرين بطن وأرجل معاً #shorts",
+  "next_video_id": "D8LMb6THwnA",
+  "plan_id": "ar-s26",
+  "poses": [
+   "front",
+   "high_knee_hold"
+  ]
  }
 ]
