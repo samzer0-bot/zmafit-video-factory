@@ -1174,5 +1174,25 @@
    "front",
    "vup"
   ]
+ },
+ {
+  "date": "2026-12-19T16:28:55.432387+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "السكوات الأمامي مقابل السكوات الخلفي: التشريح، الأداء، وبناء عضلات الفخذ",
+  "title": "السكوات الأمامي أم الخلفي؟ الدليل التشريحي لتفجير عضلات الفخذ",
+  "next_video_id": "VbDqIgdqdDE",
+  "plan_id": "",
+  "poses": [
+   "barbell_front_squat",
+   "barbell_squat",
+   "bulgarian_split_squat",
+   "farmers_walk",
+   "front",
+   "goblet_squat",
+   "leg_extension",
+   "side"
+  ]
  }
 ]
