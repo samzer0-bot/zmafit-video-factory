@@ -1223,5 +1223,27 @@
    "lunge",
    "stepup"
   ]
+ },
+ {
+  "date": "2026-12-20T20:14:42.658774+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "The Ultimate Bodyweight Squat Anatomy Guide",
+  "title": "Master the Bodyweight Squat: Complete Anatomy and Form Guide",
+  "next_video_id": "QXdYoeXRhUU",
+  "plan_id": "",
+  "poses": [
+   "back",
+   "curtsy_lunge",
+   "front",
+   "goblet_squat",
+   "highplank",
+   "pushup3q",
+   "side",
+   "squat",
+   "sumo",
+   "wallsit"
+  ]
  }
 ]
