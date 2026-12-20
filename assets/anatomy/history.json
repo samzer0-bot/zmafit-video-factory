@@ -1208,5 +1208,20 @@
    "front",
    "sidelunge"
   ]
+ },
+ {
+  "date": "2026-12-20T02:03:11.546938+00:00",
+  "lang": "ar",
+  "format": "shorts",
+  "template": "compare",
+  "topic": "الصعود على الصندوق مقابل الطعن",
+  "title": "الصعود أم الطعن؟ أيهما لفخذيك #shorts",
+  "next_video_id": "VbDqIgdqdDE",
+  "plan_id": "ar-s28",
+  "poses": [
+   "db_lunge",
+   "lunge",
+   "stepup"
+  ]
  }
 ]
