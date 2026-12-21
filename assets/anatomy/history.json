@@ -1245,5 +1245,19 @@
    "sumo",
    "wallsit"
   ]
+ },
+ {
+  "date": "2026-12-21T00:39:43.842081+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "compare",
+  "topic": "Jumping jacks vs high knees",
+  "title": "Jumping Jacks vs High Knees: Which Works More? #shorts",
+  "next_video_id": "UEoXz-JajQo",
+  "plan_id": "en-s29",
+  "poses": [
+   "high_knee_hold",
+   "jacks"
+  ]
  }
 ]
