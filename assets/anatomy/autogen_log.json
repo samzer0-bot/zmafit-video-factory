@@ -482,5 +482,17 @@
   "fails": 1,
   "last": "2026-12-20T09:54:22.855333+00:00",
   "status": "rejected"
+ },
+ "standing_db_overhead": {
+  "name": "Standing Overhead Dumbbell Triceps Extension",
+  "fails": 0,
+  "last": "2026-12-21T11:17:10.977798+00:00",
+  "status": "added"
+ },
+ "seated_barbell_press": {
+  "name": "Seated Barbell Overhead Press",
+  "fails": 1,
+  "last": "2026-12-21T11:28:16.703469+00:00",
+  "status": "rejected"
  }
 }

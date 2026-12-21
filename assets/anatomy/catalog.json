@@ -221,5 +221,10 @@
   "desc": "Farmer's Carry: shirtless man standing tall facing forward with feet shoulder-width apart, holding a heavy dumbbell in each hand straight down at his sides with arms extended and palms facing inward, feet flat on the floor (front view)",
   "added": "2026-12-17",
   "auto": true
+ },
+ "standing_db_overhead": {
+  "desc": "Standing Overhead Dumbbell Triceps Extension: Standing tall facing forward, holding a single dumbbell vertically overhead with both hands cupping the upper weight plate, elbows bent pointing upward and forward, dumbbell positioned behind the head, feet shoulder-width apart flat on the floor (front view)",
+  "added": "2026-12-21",
+  "auto": true
  }
 }
