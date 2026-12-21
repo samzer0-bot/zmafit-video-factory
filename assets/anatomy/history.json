@@ -1259,5 +1259,23 @@
    "high_knee_hold",
    "jacks"
   ]
+ },
+ {
+  "date": "2026-12-21T01:32:02.442014+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "Mastering the Bodyweight Walking Lunge",
+  "title": "Bodyweight Walking Lunge Anatomy: Build Quads and Glutes at Home",
+  "next_video_id": "QXdYoeXRhUU",
+  "plan_id": "",
+  "poses": [
+   "front",
+   "high_knee_hold",
+   "kickback",
+   "lunge",
+   "side",
+   "stepup"
+  ]
  }
 ]
