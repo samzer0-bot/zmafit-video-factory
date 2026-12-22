@@ -1320,5 +1320,26 @@
    "front",
    "pike"
   ]
+ },
+ {
+  "date": "2026-12-22T18:33:03.504596+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "تشريح عضلة الترايسبس: كيف تستهدف الرؤوس الثلاثة لحجم ذراع متفجر",
+  "title": "تشريح عضلة الترايسبس بالكامل: السر الحقيقي لتضخيم الذراع وتفجير الحدوة",
+  "next_video_id": "bO7JA2N_G3I",
+  "plan_id": "",
+  "poses": [
+   "back",
+   "bench_dip",
+   "cable_pushdown",
+   "overhead_triceps",
+   "pushup",
+   "pushup_down",
+   "side",
+   "skull_crusher",
+   "standing_db_overhead"
+  ]
  }
 ]
