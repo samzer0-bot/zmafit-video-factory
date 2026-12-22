@@ -494,5 +494,17 @@
   "fails": 1,
   "last": "2026-12-21T11:28:16.703469+00:00",
   "status": "rejected"
+ },
+ "zottman_curl": {
+  "name": "Zottman Curl",
+  "fails": 0,
+  "last": "2026-12-22T10:47:21.563221+00:00",
+  "status": "added"
+ },
+ "z_press": {
+  "name": "Z Press",
+  "fails": 1,
+  "last": "2026-12-22T10:53:32.788813+00:00",
+  "status": "rejected"
  }
 }
