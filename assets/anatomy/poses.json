@@ -1140,5 +1140,31 @@
     584
    ]
   ]
+ },
+ "barbell_zercher_squa": {
+  "quads": [
+   [
+    296,
+    850
+   ],
+   [
+    493,
+    839
+   ]
+  ]
+ },
+ "zottman_preacher_cur": {
+  "biceps": [
+   [
+    202,
+    437
+   ]
+  ],
+  "forearms": [
+   [
+    573,
+    446
+   ]
+  ]
  }
 }

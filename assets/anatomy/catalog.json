@@ -231,5 +231,15 @@
   "desc": "Zottman Curl: standing tall facing forward, holding a dumbbell in each hand with arms fully extended down by the sides, palms facing forward, both feet flat on the floor (front view)",
   "added": "2026-12-22",
   "auto": true
+ },
+ "barbell_zercher_squa": {
+  "desc": "Barbell Zercher Squat: deep squat position facing forward, a loaded barbell held securely in the crooks of both elbows against the chest, elbows bent pointing upward, torso upright, thighs parallel to the floor, feet flat on the floor (front view)",
+  "added": "2026-12-23",
+  "auto": true
+ },
+ "zottman_preacher_cur": {
+  "desc": "Zottman Preacher Curl: standing tall facing forward, holding a dumbbell in each hand with arms curled upward at chest height, palms facing up, both feet flat on the floor (front view)",
+  "added": "2026-12-23",
+  "auto": true
  }
 }
