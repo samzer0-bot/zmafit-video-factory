@@ -1373,5 +1373,23 @@
    "barbell_curl",
    "bicep_curl"
   ]
+ },
+ {
+  "date": "2026-12-23T21:35:57.225300+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "Bench Dips Anatomy: How to Build Massive Triceps at Home Without Shoulder Pain",
+  "title": "Bench Dips Anatomy: Build Massive Triceps at Home (No Equipment)",
+  "next_video_id": "vVXeIDwC9h4",
+  "plan_id": "",
+  "poses": [
+   "back",
+   "bench_dip",
+   "biceps",
+   "pushup",
+   "pushup_down",
+   "side"
+  ]
  }
 ]
