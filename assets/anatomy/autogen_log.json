@@ -518,5 +518,17 @@
   "fails": 0,
   "last": "2026-12-23T11:01:13.296575+00:00",
   "status": "added"
+ },
+ "seated_dumbbell_curl": {
+  "name": "Seated Dumbbell Bicep Curl",
+  "fails": 1,
+  "last": "2026-12-24T10:58:54.908312+00:00",
+  "status": "rejected"
+ },
+ "dumbbell_side_bend": {
+  "name": "Dumbbell Side Bend",
+  "fails": 1,
+  "last": "2026-12-24T10:59:37.177303+00:00",
+  "status": "rejected"
  }
 }
