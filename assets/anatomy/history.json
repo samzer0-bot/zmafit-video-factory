@@ -1436,5 +1436,23 @@
    "pushup3q",
    "pushup_down"
   ]
+ },
+ {
+  "date": "2026-12-24T18:16:04.252912+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "تشريح وتضخيم عضلات الساعد وعضلة البراكياليس لزيادة سمك الذراع وقوة القبضة",
+  "title": "تشريح وتضخيم عضلات الساعد: السر الحقيقي لزيادة سمك ذراعك وقوة قبضتك",
+  "next_video_id": "bO7JA2N_G3I",
+  "plan_id": "",
+  "poses": [
+   "barbell_curl",
+   "bicep_curl",
+   "farmers_walk",
+   "reverse_curl",
+   "zottman_curl",
+   "zottman_preacher_cur"
+  ]
  }
 ]
