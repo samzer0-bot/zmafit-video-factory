@@ -530,5 +530,17 @@
   "fails": 1,
   "last": "2026-12-24T10:59:37.177303+00:00",
   "status": "rejected"
+ },
+ "barbell_lunge": {
+  "name": "Barbell Lunge",
+  "fails": 1,
+  "last": "2026-12-25T11:09:27.440281+00:00",
+  "status": "rejected"
+ },
+ "db_side_bend": {
+  "name": "Dumbbell Side Bend",
+  "fails": 0,
+  "last": "2026-12-25T11:12:02.119035+00:00",
+  "status": "added"
  }
 }

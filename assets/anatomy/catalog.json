@@ -241,5 +241,10 @@
   "desc": "Zottman Preacher Curl: standing tall facing forward, holding a dumbbell in each hand with arms curled upward at chest height, palms facing up, both feet flat on the floor (front view)",
   "added": "2026-12-23",
   "auto": true
+ },
+ "db_side_bend": {
+  "desc": "Dumbbell Side Bend: Dumbbell Side Bend: standing tall facing forward, holding a dumbbell in one hand with arm extended straight down at the side, opposite hand placed behind the head with elbow flared wide, torso upright, feet shoulder-width apart flat on the floor (front view)",
+  "added": "2026-12-25",
+  "auto": true
  }
 }
