@@ -1514,5 +1514,21 @@
   "poses": [
    "squat"
   ]
+ },
+ {
+  "date": "2026-12-26T17:16:50.102188+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "تمرين الترايسبس في الحبل: الأخطاء والتشريح",
+  "title": "تمرين الترايسبس في الحبل: كيف تضخم الذراع بدون أخطاء؟",
+  "next_video_id": "bO7JA2N_G3I",
+  "plan_id": "",
+  "poses": [
+   "bench_dip",
+   "cable_pushdown",
+   "pushup3q",
+   "skull_crusher"
+  ]
  }
 ]
