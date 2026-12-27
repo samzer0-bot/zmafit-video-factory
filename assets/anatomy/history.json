@@ -1556,5 +1556,25 @@
   "poses": [
    "skater_hop"
   ]
+ },
+ {
+  "date": "2026-12-27T21:02:15.264923+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "The 4 Planes of Bodyweight Leg Training: Anatomy and Form Guide",
+  "title": "Train Legs in 4 Planes at Home: Calisthenics Anatomy Guide",
+  "next_video_id": "QXdYoeXRhUU",
+  "plan_id": "",
+  "poses": [
+   "curtsy_lunge",
+   "high_knee_hold",
+   "lunge",
+   "sidelunge",
+   "skater_hop",
+   "squat",
+   "sumo",
+   "wallsit"
+  ]
  }
 ]
