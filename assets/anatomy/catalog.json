@@ -246,5 +246,10 @@
   "desc": "Dumbbell Side Bend: Dumbbell Side Bend: standing tall facing forward, holding a dumbbell in one hand with arm extended straight down at the side, opposite hand placed behind the head with elbow flared wide, torso upright, feet shoulder-width apart flat on the floor (front view)",
   "added": "2026-12-25",
   "auto": true
+ },
+ "dumbbell_concentrati": {
+  "desc": "Dumbbell Concentration Curl: sitting upright on a flat bench facing the viewer, legs spread wide with feet flat on the floor, holding one dumbbell in one hand with that upper arm pressed against the inside of the thigh and elbow bent, opposite hand resting on the opposite knee (front view)",
+  "added": "2026-12-27",
+  "auto": true
  }
 }
