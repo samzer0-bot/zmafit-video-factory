@@ -455,8 +455,8 @@
  },
  "barbell_bicep_curl": {
   "name": "Barbell Bicep Curl",
-  "fails": 1,
-  "last": "2026-12-15T23:55:20.812692+00:00",
+  "fails": 2,
+  "last": "2026-12-28T12:32:09.125711+00:00",
   "status": "rejected"
  },
  "arnold_press": {
@@ -553,6 +553,12 @@
   "name": "Dumbbell Upright Row",
   "fails": 1,
   "last": "2026-12-27T10:59:52.795377+00:00",
+  "status": "rejected"
+ },
+ "dumbbell_front_raise": {
+  "name": "Dumbbell Front Raise",
+  "fails": 1,
+  "last": "2026-12-28T12:37:40.884144+00:00",
   "status": "rejected"
  }
 }
