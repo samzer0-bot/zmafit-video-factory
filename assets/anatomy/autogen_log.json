@@ -407,8 +407,8 @@
  },
  "dumbbell_lateral_rai": {
   "name": "Dumbbell Lateral Raise",
-  "fails": 2,
-  "last": "2026-12-15T23:56:48.602762+00:00",
+  "fails": 3,
+  "last": "2026-12-29T12:05:08.701305+00:00",
   "status": "rejected"
  },
  "barbell_bent_over_ro": {
@@ -455,8 +455,8 @@
  },
  "barbell_bicep_curl": {
   "name": "Barbell Bicep Curl",
-  "fails": 2,
-  "last": "2026-12-28T12:32:09.125711+00:00",
+  "fails": 3,
+  "last": "2026-12-29T11:56:41.012063+00:00",
   "status": "rejected"
  },
  "arnold_press": {
