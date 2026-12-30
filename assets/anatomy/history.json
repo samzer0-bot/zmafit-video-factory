@@ -1693,5 +1693,25 @@
    "high_knee_hold",
    "highplank"
   ]
+ },
+ {
+  "date": "2026-12-30T22:33:03.068088+00:00",
+  "lang": "en",
+  "format": "long",
+  "template": "chapters",
+  "topic": "Calisthenics Core Architecture: How to Build a Bulletproof Midsection at Home",
+  "title": "Build a Bulletproof Core at Home: Anatomy of 4 Ab Movement Patterns",
+  "next_video_id": "o5zh-9p9b8M",
+  "plan_id": "",
+  "poses": [
+   "climber",
+   "crunch",
+   "front",
+   "highplank",
+   "pushup3q",
+   "side",
+   "standing_side_crunch",
+   "vup"
+  ]
  }
 ]
