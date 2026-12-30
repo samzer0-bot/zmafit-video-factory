@@ -1679,5 +1679,19 @@
    "bulgarian_split_squat",
    "side"
   ]
+ },
+ {
+  "date": "2026-12-30T02:07:17.808378+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "compare",
+  "topic": "High plank vs high knee hold for core and legs",
+  "title": "High Plank vs High Knee Hold: Which Core Move Wins? #shorts",
+  "next_video_id": "vVXeIDwC9h4",
+  "plan_id": "",
+  "poses": [
+   "high_knee_hold",
+   "highplank"
+  ]
  }
 ]
