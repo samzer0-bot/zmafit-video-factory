@@ -560,5 +560,17 @@
   "fails": 1,
   "last": "2026-12-28T12:37:40.884144+00:00",
   "status": "rejected"
+ },
+ "single_arm_db_press": {
+  "name": "Standing Single-Arm Dumbbell Shoulder Press",
+  "fails": 1,
+  "last": "2026-12-30T11:18:02.534012+00:00",
+  "status": "rejected"
+ },
+ "barbell_split_squat": {
+  "name": "Barbell Split Squat",
+  "fails": 1,
+  "last": "2026-12-30T11:25:48.513287+00:00",
+  "status": "rejected"
  }
 }
