@@ -1758,5 +1758,25 @@
    "highplank",
    "pushup3q"
   ]
+ },
+ {
+  "date": "2026-12-31T19:07:04.958355+00:00",
+  "lang": "ar",
+  "format": "long",
+  "template": "chapters",
+  "topic": "الدليل التشريحي الشامل لبناء وتضخيم عضلات الصدر",
+  "title": "الدليل التشريحي الكامل لبناء عضلات الصدر: كيف تستهدف كل زاوية بدقة؟",
+  "next_video_id": "0Vg3EPvM0vo",
+  "plan_id": "",
+  "poses": [
+   "bench_dip",
+   "bench_press",
+   "db_fly",
+   "decline",
+   "front",
+   "incline_db_press",
+   "pushup_down",
+   "side"
+  ]
  }
 ]
