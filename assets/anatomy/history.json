@@ -1792,5 +1792,19 @@
    "back",
    "squat"
   ]
+ },
+ {
+  "date": "2027-01-01T02:03:31.432357+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "myth",
+  "topic": "Bodyweight Calf Raise Anatomy: Gastrocnemius vs Soleus",
+  "title": "Calf Raise Myth: Straight Legs Hit Everything? #shorts",
+  "next_video_id": "XV8GMNzVt5M",
+  "plan_id": "",
+  "poses": [
+   "calfraise",
+   "seated_calf_raise"
+  ]
  }
 ]
