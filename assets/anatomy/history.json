@@ -1820,5 +1820,19 @@
    "db_row",
    "hip_thrust"
   ]
+ },
+ {
+  "date": "2027-01-02T02:14:48.395930+00:00",
+  "lang": "en",
+  "format": "shorts",
+  "template": "rank",
+  "topic": "The Glute Kickback: Anatomy of Muscle Activation at Home",
+  "title": "Glute Kickback Anatomy: Which Muscle Works Hardest? #shorts",
+  "next_video_id": "DNBfYQmjops",
+  "plan_id": "",
+  "poses": [
+   "back",
+   "kickback"
+  ]
  }
 ]
